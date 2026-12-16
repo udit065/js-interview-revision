@@ -1,0 +1,9 @@
+{
+  "name": "js-interview-revision",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JavaScript interview revision deck and hand-written polyfills",
+  "scripts": {
+    "test": "node test.js"
+  }
+}

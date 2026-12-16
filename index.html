@@ -1,0 +1,1521 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>JavaScript interview revision</title>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"><style>:root {
+  --ink: #14213D;
+  --ink2: #1C2B4A;
+  --paper: #FBFBF8;
+  --paper2: #F1EFE8;
+  --body: #3F4A5C;
+  --muted: #5B6577;
+  --accent: #F0C93A;
+  --mark: #F7E7A1;
+  --bad: #A5303F;
+  --good: #1F7A55;
+  --code-bg: #1B2436;
+  --code: #E6EAF2;
+  --comment: #A3AFC4;
+  --kw: #9DBEFF;
+  --str: #F0C93A;
+}
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--body);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', Verdana, sans-serif; color: var(--ink); margin: 0; }
+h2 { font-size: 64px; line-height: 1.08; font-weight: 700; }
+h3 { font-size: 30px; line-height: 1.2; font-weight: 700; }
+p { margin: 0; font-size: 26px; }
+b { color: var(--ink); font-weight: 700; background: var(--mark); }
+
+.eyebrow {
+  font-family: 'Space Grotesk', Verdana, sans-serif;
+  font-size: 24px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #8A6A00;
+}
+
+/* ---------- topic slide ---------- */
+.topic { display: flex; flex-direction: column; gap: 36px; }
+.topic .head { display: flex; flex-direction: column; gap: 12px; }
+.topic .grid { display: flex; gap: 56px; flex: 1; }
+.topic .left { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.topic .right { width: 700px; display: flex; flex-direction: column; }
+.label {
+  font-family: 'Space Grotesk', Verdana, sans-serif;
+  font-size: 24px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.def { font-size: 30px; line-height: 1.38; color: var(--ink); }
+.points { margin: 0; padding-left: 32px; font-size: 26px; line-height: 1.4; color: var(--body); }
+.points li { margin-bottom: 8px; }
+
+.code {
+  background: var(--code-bg); color: var(--code);
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px; line-height: 1.5;
+  padding: 32px 36px; border-radius: 16px;
+}
+.code .c { color: var(--comment); }
+.code .k { color: var(--kw); }
+.code .s { color: var(--str); }
+.code b { background: none; color: var(--str); }
+
+.strip { display: flex; gap: 24px; }
+.dont, .hook {
+  flex: 1; padding: 20px 28px; border-radius: 14px; font-size: 24px; line-height: 1.4;
+}
+.dont { background: #F7E4E6; color: #5E1A24; border-left: 8px solid var(--bad); }
+.hook { background: var(--paper2); color: var(--body); border-left: 8px solid var(--accent); }
+.dont .tag { color: var(--bad); font-weight: 700; }
+.hook .tag { color: #8A6A00; font-weight: 700; }
+
+/* ---------- section divider ---------- */
+.sec { background: var(--ink); color: #C9D3E3; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.sec .num { font-family: 'Space Grotesk', Verdana, sans-serif; font-size: 120px; font-weight: 700; color: var(--accent); line-height: 1; }
+.sec h2 { color: var(--paper); font-size: 88px; }
+.sec .list { font-size: 30px; color: #C9D3E3; max-width: 1400px; }
+
+/* ---------- cover ---------- */
+.cover { background: var(--ink); display: flex; flex-direction: column; justify-content: space-between; }
+.cover .badge {
+  width: 140px; height: 140px; background: var(--accent); color: var(--ink);
+  font-family: 'Space Grotesk', Verdana, sans-serif; font-weight: 700; font-size: 64px;
+  display: flex; align-items: flex-end; justify-content: flex-end; padding: 14px 18px; border-radius: 8px;
+}
+.cover h1 { color: var(--paper); font-size: 104px; line-height: 1.04; max-width: 1500px; }
+.cover .sub { color: #C9D3E3; font-size: 32px; max-width: 1300px; margin-top: 28px; }
+.cover .meta { color: #9AA7BD; font-size: 24px; }
+
+/* ---------- tables ---------- */
+table { border-collapse: collapse; width: 100%; font-size: 25px; }
+th { text-align: left; font-family: 'Space Grotesk', Verdana, sans-serif; color: var(--ink); background: var(--paper2); padding: 14px 18px; border-bottom: 3px solid var(--ink); font-size: 26px; }
+td { padding: 12px 18px; border-bottom: 1px solid #D9D6CC; color: var(--body); vertical-align: top; }
+td.k { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+/* ---------- statement ---------- */
+.statement { background: var(--accent); color: var(--ink); display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+.statement h2 { font-size: 80px; color: var(--ink); }
+.statement p { font-size: 34px; color: var(--ink); max-width: 1500px; }
+.statement b { background: var(--paper); }
+
+/* ---------- cards ---------- */
+.cards { display: flex; gap: 28px; }
+.card { flex: 1; background: var(--paper2); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .n { font-family: 'Space Grotesk', Verdana, sans-serif; font-size: 56px; font-weight: 700; color: #8A6A00; line-height: 1; }
+.card p { font-size: 25px; }
+
+.swap td { font-size: 24px; }
+.swap td.bad { color: #5E1A24; }
+.swap td.good { color: var(--ink); }
+
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; }
+.rules p { font-size: 25px; padding: 12px 0; border-bottom: 1px solid #D9D6CC; }
+
+/* motion */
+.topic .def, .topic .code, .cards .card { animation: rise 0.5s ease-out both; }
+.topic .code { animation-delay: 0.15s; }
+.cards .card:nth-child(2) { animation-delay: 0.1s; }
+.cards .card:nth-child(3) { animation-delay: 0.2s; }
+.cards .card:nth-child(4) { animation-delay: 0.3s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.code.small { font-size: 21px; line-height: 1.45; padding: 28px 32px; }
+.rules p { padding: 8px 0; }
+table.tight td { padding: 9px 18px; }
+table.tight th { padding: 10px 18px; }
+#output-order .card { padding: 24px 28px; }
+.statement .code { color: var(--code); font-size: 24px; max-width: none; }
+.code.tiny { font-size: 19px; line-height: 1.42; }
+.tbl { display: flex; flex-direction: column; gap: 28px; }
+.tbl .head { display: flex; flex-direction: column; gap: 12px; }
+.tbl .foot { font-size: 26px; color: var(--ink); background: var(--paper2); padding: 22px 28px; border-radius: 14px; }
+
+html,body{margin:0;background:#2a2f3a}
+.frame{position:relative;width:min(100%,1600px);margin:0 auto 16px;aspect-ratio:16/9;overflow:hidden}
+.inner{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+.inner>section{width:1920px;height:1080px;box-sizing:border-box;position:relative}
+</style></head><body><div class="frame"><div class="inner"><section id="cover" class="cover">
+<div class="badge">JS</div>
+<div>
+<h1>JavaScript interview revision: speak it technically</h1>
+<p class="sub">All 36 episodes + 5 Traps episodes of my JS series, plus hand-written polyfills and the topics the series skipped, as one-line definitions in interview language, a tiny example for each, and the exact wording to avoid.</p>
+</div>
+<p class="meta">How to read: highlighted words = the technical terms to say out loud · red box = what NOT to say · yellow box = the video’s memory hook</p>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="formula">
+<div class="head" style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px">
+<p class="eyebrow">How to answer</p>
+<h2>Every answer in 4 steps</h2>
+</div>
+<div class="cards">
+<div class="card"><p class="n">1</p><h3>Define</h3><p>One sentence that uses the <b>technical term</b>. No story yet.</p></div>
+<div class="card"><p class="n">2</p><h3>Mechanism</h3><p>What the engine does: memory phase, call stack, lexical environment, queue.</p></div>
+<div class="card"><p class="n">3</p><h3>Example</h3><p>A 3-line snippet, and say the output out loud.</p></div>
+<div class="card"><p class="n">4</p><h3>Use case / gotcha</h3><p>Where you used it in real work, or the common mistake.</p></div>
+</div>
+<p style="margin-top:40px;font-size:26px;color:#14213D;background:#F1EFE8;padding:24px 32px;border-radius:14px"><span style="font-weight:700">Model: “What is a closure?” →</span> “A closure is a function bundled with its <b>lexical environment</b>. When the outer function returns, its execution context is popped, but the inner function keeps a <b>reference</b> to the outer variables. Example: makeCounter returns tick, and count keeps increasing. I’ve used it for <b>data privacy</b>, <b>memoization</b> and <b>debounce</b>.”</p>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="words" class="swap">
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+<p class="eyebrow">Upgrade your words</p>
+<h2>Casual sentence → interview sentence</h2>
+</div>
+<table>
+<tr><th style="width:38%">Instead of…</th><th>Say…</th></tr>
+<tr><td class="bad">“var is global scope”</td><td class="good">“var is <b>function-scoped</b>; only at the top level does it become a property of the <b>global object</b>.”</td></tr>
+<tr><td class="bad">“JS moves code to the top”</td><td class="good">“Declarations are allocated in the <b>memory creation phase</b> before execution.”</td></tr>
+<tr><td class="bad">“the function remembers the variable”</td><td class="good">“The inner function retains a <b>reference to its outer lexical environment</b>.”</td></tr>
+<tr><td class="bad">“setTimeout waits”</td><td class="good">“setTimeout registers the callback with the <b>timer Web API</b>; the <b>event loop</b> pushes it once the stack is empty.”</td></tr>
+<tr><td class="bad">“this is the object”</td><td class="good">“this is decided by the <b>call site</b>; arrow functions use <b>lexical this</b>.”</td></tr>
+<tr><td class="bad">“it copies the object”</td><td class="good">“It copies the <b>reference</b>; both point to the same object in the <b>heap</b>.”</td></tr>
+<tr><td class="bad">“await stops everything”</td><td class="good">“await <b>suspends only that async function</b>; the main thread isn’t blocked.”</td></tr>
+</table>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="sec-core" class="sec">
+<p class="num">01</p>
+<h2>Core engine</h2>
+<p class="list">Execution context · Call stack · Hoisting · undefined vs not defined · Global object · Scope chain · var / let / const · TDZ · Block scope &amp; shadowing</p>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="exec-context" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 01 · Foundation</p>
+<h2>Execution context</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Everything in JavaScript runs inside an <b>execution context</b>. It has two components: the <b>memory component</b> (<b>variable environment</b>, key–value pairs) and the <b>code component</b> (<b>thread of execution</b>, one line at a time). JavaScript is a <b>synchronous, single-threaded</b> language.</p>
+<ul class="points"><li>Async behaviour comes from the <b>runtime</b> (Web APIs + event loop), not from the language itself</li></ul>
+</div>
+<div class="right">
+<p class="code">var n = 2;<br>function square(x) {<br>&nbsp;&nbsp;return x * x;<br>}<br>var result = square(n);<br><span class="c">// Memory phase:</span><br><span class="c">//   n: undefined, square: {fn code},</span><br><span class="c">//   result: undefined</span><br><span class="c">// Execution phase: n = 2, result = 4</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “JS is multi-threaded / runs things in parallel.” It does one thing at a time.</p>
+<p class="hook"><span class="tag">Video hook:</span> A big box: memory on one side, code on the other.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="call-stack" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 02 · Foundation</p>
+<h2>Global execution context &amp; call stack</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Running a program creates the <b>global execution context</b> in two phases: <b>memory creation</b> (variables get <b>undefined</b>, function declarations get their full code) and <b>code execution</b>. Every <b>function invocation</b> creates a new execution context that is <b>pushed</b> onto the <b>call stack</b> and <b>popped</b> when it returns.</p>
+<ul class="points"><li>Too-deep recursion → <b>RangeError: Maximum call stack size exceeded</b></li></ul>
+</div>
+<div class="right">
+<p class="code">function a() { b(); }<br>function b() { console.log("b"); }<br>a();<br><span class="c">// Call stack over time:</span><br><span class="c">// [GEC]</span><br><span class="c">// [GEC, a]</span><br><span class="c">// [GEC, a, b]   → logs "b"</span><br><span class="c">// [GEC, a] → [GEC] → []</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “JS reads the code once, top to bottom.” It makes two passes: memory first, then execution.</p>
+<p class="hook"><span class="tag">Video hook:</span> A stack of plates: last on, first off (LIFO).</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="hoisting" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 03 · Foundation</p>
+<h2>Hoisting</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>Hoisting</b> lets us access variables and functions before their declaration line, because in the <b>memory creation phase</b> <b>var</b> declarations are allocated as <b>undefined</b> and <b>function declarations</b> get their entire definition.</p>
+<ul class="points"><li>Function declaration → fully hoisted</li><li>Function expression / arrow in a var → hoisted as undefined → TypeError</li><li>let / const / class → hoisted but <b>uninitialized</b> (TDZ)</li></ul>
+</div>
+<div class="right">
+<p class="code">console.log(x);   <span class="c">// undefined</span><br>greet();          <span class="c">// "hi"</span><br>sayBye();         <span class="c">// TypeError: not a function</span><br>var x = 7;<br>function greet() { console.log("hi"); }<br>var sayBye = () =&gt; console.log("bye");</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “JS physically moves the code to the top.” Nothing moves; memory is allocated first.</p>
+<p class="hook"><span class="tag">Video hook:</span> undefined = table reserved but empty. not defined = no booking at all.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="undef-notdef" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 06 · Foundation</p>
+<h2>undefined vs not defined vs null</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>undefined</b> is a special placeholder: memory is allocated but no value is assigned yet. <b>not defined</b> means the identifier was never declared in any reachable scope, so access throws a <b>ReferenceError</b>. <b>null</b> is an intentional “no value” set by the developer.</p>
+<ul class="points"><li>JS is <b>loosely (dynamically) typed</b>: a variable can hold any type</li><li>Never assign undefined yourself; use null</li></ul>
+</div>
+<div class="right">
+<p class="code">var score;<br>console.log(score);  <span class="c">// undefined</span><br>console.log(price);  <span class="c">// ReferenceError:</span><br>&nbsp;&nbsp;<span class="c">// price is not defined</span><br>let user = null;     <span class="c">// intentional</span><br>typeof undefined;    <span class="c">// "undefined"</span><br>typeof null;         <span class="c">// "object" (bug)</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “undefined means empty.” It is itself a value that takes memory.</p>
+<p class="hook"><span class="tag">Video hook:</span> A reserved parking slot where the car hasn’t arrived vs a slot that was never built.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="global-window" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 05 · Foundation</p>
+<h2>Global object, window &amp; global this</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Even an empty file creates a <b>global execution context</b>, the <b>global object</b> (<b>window</b> in browsers) and <b>this</b>. At the top level <b>this === window</b>. Top-level <b>var</b> declarations and function declarations become <b>properties of the global object</b>.</p>
+<ul class="points"><li>Top-level let / const live in a separate <b>script scope</b>, not on window</li><li>Smallest JS program = an <b>empty file</b></li></ul>
+</div>
+<div class="right">
+<p class="code">var city = "Pune";<br>let pin = 411001;<br>window.city;            <span class="c">// "Pune"</span><br>window.pin;             <span class="c">// undefined</span><br>this === window;        <span class="c">// true (top level)</span><br>globalThis;             <span class="c">// works everywhere</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “window exists everywhere.” Node.js has no window; use globalThis.</p>
+<p class="hook"><span class="tag">Video hook:</span> A furnished flat: everything is ready before you move in.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="scope-chain" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 07 · Scope</p>
+<h2>Lexical environment &amp; scope chain</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>Scope</b> is where a variable is accessible. Each execution context has a <b>lexical environment</b>: its local memory plus a <b>reference to its lexical parent’s environment</b>. Lookup goes local → parent → … → global. That chain is the <b>scope chain</b>; not found anywhere → <b>ReferenceError</b>.</p>
+<ul class="points"><li>JS has <b>lexical (static) scoping</b></li><li>Lookup is one-way: outer cannot see inner</li></ul>
+</div>
+<div class="right">
+<p class="code">function outer() {<br>&nbsp;&nbsp;var b = 10;<br>&nbsp;&nbsp;function inner() {<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(b);   <span class="c">// 10, from parent</span><br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;inner();<br>}<br>outer();<br>console.log(b);       <span class="c">// ReferenceError</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Scope depends on where the function is called.” It depends on where it is <i>written</i>.</p>
+<p class="hook"><span class="tag">Video hook:</span> Search your pocket, then dad’s room, then the hall.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="var-let-const">
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+<p class="eyebrow">Ep 08–09 · Scope</p>
+<h2>var vs let vs const</h2>
+</div>
+<table>
+<tr><th style="width:24%"></th><th>var</th><th>let</th><th>const</th></tr>
+<tr><td class="k">Scope</td><td><b>Function-scoped</b></td><td><b>Block-scoped</b></td><td><b>Block-scoped</b></td></tr>
+<tr><td class="k">Hoisted?</td><td>Yes, initialized to undefined</td><td>Yes, uninitialized (TDZ)</td><td>Yes, uninitialized (TDZ)</td></tr>
+<tr><td class="k">Use before the line</td><td>undefined</td><td>ReferenceError</td><td>ReferenceError</td></tr>
+<tr><td class="k">Redeclare, same scope</td><td>Allowed</td><td>SyntaxError</td><td>SyntaxError</td></tr>
+<tr><td class="k">Reassign</td><td>Allowed</td><td>Allowed</td><td>TypeError</td></tr>
+<tr><td class="k">Must initialize</td><td>No</td><td>No</td><td>Yes (else SyntaxError)</td></tr>
+<tr><td class="k">Top level → on window</td><td>Yes</td><td>No (script scope)</td><td>No (script scope)</td></tr>
+<tr><td class="k">When to use</td><td>Avoid</td><td>Value will change</td><td>Default choice</td></tr>
+</table>
+<p style="margin-top:24px;font-size:26px;color:#14213D"><span style="font-weight:700">Say:</span> “var is function-scoped and hoisted as undefined; let and const are block-scoped and hoisted into the <b>temporal dead zone</b>. const prevents <b>reassignment</b>, not <b>mutation</b>.”</p>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="var-correction" class="statement">
+<p class="eyebrow" style="color:#14213D">The correction</p>
+<h2>var is not “global scope”. var is function scope.</h2>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<p style="flex:1">A var declared inside a function is <b>local to that function</b>. It only becomes global, and a property of window, when it is declared <b>outside every function</b>. What var ignores is the <b>block</b> { }: if, for, while.</p>
+<p class="code" style="width:760px;font-size:24px">function f() {<br>&nbsp;&nbsp;if (true) { var a = 1; let b = 2; }<br>&nbsp;&nbsp;console.log(a);  <span class="c">// 1, var ignores block</span><br>&nbsp;&nbsp;console.log(b);  <span class="c">// ReferenceError</span><br>}<br>f();<br>console.log(a);    <span class="c">// ReferenceError</span></p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="tdz" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 08 · Scope</p>
+<h2>Temporal dead zone &amp; the 3 errors</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">let and const <b>are hoisted</b>, but into a separate memory (script / block scope), <b>not the global object</b>, and stay <b>uninitialized</b>. The time from hoisting until the declaration line runs is the <b>temporal dead zone (TDZ)</b>; access inside it throws a <b>ReferenceError</b>.</p>
+<ul class="points"><li><b>SyntaxError</b>: redeclared let / const, or const with no value. No line runs</li><li><b>ReferenceError</b>: access in the TDZ, or never declared</li><li><b>TypeError</b>: reassigning a const</li></ul>
+</div>
+<div class="right">
+<p class="code">console.log(tea);     <span class="c">// undefined</span><br>console.log(coffee);  <span class="c">// ReferenceError:</span><br><span class="c">// Cannot access 'coffee' before init</span><br>var tea = "masala";<br>let coffee = "filter";<br>const PI = 3.14;<br>PI = 3;               <span class="c">// TypeError</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “let and const are not hoisted.” They are hoisted, just in the TDZ.</p>
+<p class="hook"><span class="tag">Video hook:</span> Movie hall: seat booked (hoisted), gate closed until show time (TDZ).</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="block-shadow" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 09 · Scope</p>
+<h2>Block scope &amp; shadowing</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A <b>block</b> is code inside { } that groups statements. let and const are <b>block-scoped</b>: they live in the block’s own memory and can’t be accessed outside it. <b>Shadowing</b> is when an inner variable with the same name hides the outer one inside that scope.</p>
+<ul class="points"><li><b>Illegal shadowing</b>: shadowing a let with var → SyntaxError</li><li>Shadowing a var with let is fine</li></ul>
+</div>
+<div class="right">
+<p class="code">var a = 1; let b = 2;<br>{<br>&nbsp;&nbsp;var a = 10;   <span class="c">// same var → overwrites</span><br>&nbsp;&nbsp;let b = 20;   <span class="c">// new block variable</span><br>&nbsp;&nbsp;console.log(a, b);   <span class="c">// 10 20</span><br>}<br>console.log(a, b);     <span class="c">// 10 2</span><br>let c = 1;<br>{ var c = 2; }  <span class="c">// SyntaxError</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “var is also locked inside the block.” var only respects functions.</p>
+<p class="hook"><span class="tag">Video hook:</span> Hotel room locker (let / const) vs luggage at reception (var).</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="sec-functions" class="sec">
+<p class="num">02</p>
+<h2>Functions</h2>
+<p class="list">Statement vs expression · Closures · setTimeout in loops · Higher-order functions · this · call / apply / bind · Prototypes · new &amp; class · Currying · Memoization · Debounce &amp; throttle</p>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="fn-types" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 12 · Functions</p>
+<h2>First-class functions &amp; callbacks</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Functions are <b>first-class citizens</b>: they can be stored in variables, passed as arguments and returned. A <b>function statement (declaration)</b> is fully hoisted; a <b>function expression</b> is hoisted like a variable. A function passed into another function is a <b>callback</b>.</p>
+<ul class="points"><li><b>Parameters</b> = names in the definition; <b>arguments</b> = values passed in</li><li>Don’t block the main thread; remove unused event listeners</li></ul>
+</div>
+<div class="right">
+<p class="code">function greet() {}             <span class="c">// statement</span><br>const shout = function () {};   <span class="c">// expression</span><br>const add = (a, b) =&gt; a + b;    <span class="c">// arrow</span><br>function order(cb) {            <span class="c">// takes a fn</span><br>&nbsp;&nbsp;cb("Pizza ready");<br>}<br>order(msg =&gt; console.log(msg));</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “A callback means async.” Callbacks can be synchronous too (map, forEach).</p>
+<p class="hook"><span class="tag">Video hook:</span> Leaving your number with the delivery guy: he calls back when it’s ready.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="closures" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 10 · Functions</p>
+<h2>Closures</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A <b>closure</b> is a function bundled together with its <b>lexical environment</b>. Even after the outer function returns and its execution context is popped, the inner function keeps a <b>reference</b> to the outer variables and can still access them.</p>
+<ul class="points"><li>Uses: <b>data hiding</b>, module pattern, currying, memoization, once(), debounce</li><li>Cost: closed-over variables aren’t garbage-collected → more memory</li></ul>
+</div>
+<div class="right">
+<p class="code">function makeCounter() {<br>&nbsp;&nbsp;let count = 0;           <span class="c">// private</span><br>&nbsp;&nbsp;return function tick() {<br>&nbsp;&nbsp;&nbsp;&nbsp;count++;<br>&nbsp;&nbsp;&nbsp;&nbsp;return count;<br>&nbsp;&nbsp;};<br>}<br>const tick = makeCounter();<br>tick();   <span class="c">// 1</span><br>tick();   <span class="c">// 2  count is remembered</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “A closure copies the value.” It keeps a reference, so count keeps increasing.</p>
+<p class="hook"><span class="tag">Video hook:</span> Leaving home, but carrying your tiffin with you.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="closure-loop" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 11 · Functions</p>
+<h2>Closures + setTimeout in a loop</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>setTimeout</b> doesn’t pause execution: it registers the callback with the <b>timer Web API</b> and moves on. The callback closes over i. With <b>var</b> all callbacks share <b>one function-scoped i</b>, so they print its final value. With <b>let</b> each iteration gets a <b>new block-scoped binding</b>.</p>
+<ul class="points"><li>Fix without let: wrap in a function (IIFE) and pass i as a parameter → a new copy per call</li></ul>
+</div>
+<div class="right">
+<p class="code">for (var i = 1; i &lt;= 3; i++) {<br>&nbsp;&nbsp;setTimeout(() =&gt; console.log(i), 1000);<br>}<br><span class="c">// 4 4 4</span><br>for (let j = 1; j &lt;= 3; j++) {<br>&nbsp;&nbsp;setTimeout(() =&gt; console.log(j), 1000);<br>}<br><span class="c">// 1 2 3</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “setTimeout stops the code for that long.” It schedules; it never blocks.</p>
+<p class="hook"><span class="tag">Video hook:</span> var = one whiteboard everyone reads. let = a new chit for every round.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="hof" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 15 · Functions</p>
+<h2>Higher-order functions: map, filter, reduce</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A <b>higher-order function</b> takes a function as an argument or returns one. <b>map</b> transforms each element into a <b>new array of the same length</b>. <b>filter</b> keeps elements that pass a <b>predicate</b>. <b>reduce</b> folds the array into a <b>single value</b> using an <b>accumulator</b>.</p>
+<ul class="points"><li>All three are <b>non-mutating</b></li><li>Always pass reduce an <b>initial value</b></li></ul>
+</div>
+<div class="right">
+<p class="code">const prices = [100, 250, 40];<br>prices.map(p =&gt; p * 2);<br><span class="c">// [200, 500, 80]</span><br>prices.filter(p =&gt; p &gt; 50);<br><span class="c">// [100, 250]</span><br>prices.reduce((acc, p) =&gt; acc + p, 0);<br><span class="c">// 390</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “map changes the original array.” It always returns a new array.</p>
+<p class="hook"><span class="tag">Video hook:</span> Conveyor belt: map = sticker on each, filter = quality check, reduce = pack into one box.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="this-rules" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 20 · Functions</p>
+<h2>The this keyword</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">The value of <b>this</b> depends on <b>how the function is called</b> (the <b>call site</b>). Global → global object. obj.fn() → obj. Plain call → <b>undefined in strict mode</b>, window otherwise (<b>this substitution</b>). <b>Arrow functions</b> have no own this; they use the <b>enclosing lexical this</b>.</p>
+<ul class="points"><li>new → the new object · call / apply / bind → whatever you pass</li><li>DOM handler (regular function) → the element</li></ul>
+</div>
+<div class="right">
+<p class="code">const phone = {<br>&nbsp;&nbsp;brand: "Pixel",<br>&nbsp;&nbsp;show() { console.log(this.brand); },<br>&nbsp;&nbsp;arrow: () =&gt; console.log(this.brand),<br>};<br>phone.show();    <span class="c">// "Pixel"</span><br>phone.arrow();   <span class="c">// undefined (outer this)</span><br>const f = phone.show;<br>f();   <span class="c">// undefined / TypeError (strict)</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “this is the object where the function is written.” For normal functions, the call decides.</p>
+<p class="hook"><span class="tag">Video hook:</span> this is like the word “main” (I): it depends on who is speaking. Left of the dot = this.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="call-apply-bind" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 21 · Functions</p>
+<h2>call, apply, bind</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">All three set <b>this explicitly</b>, which is called <b>function borrowing</b>. <b>call</b> invokes now with comma-separated args; <b>apply</b> invokes now with an <b>array</b> of args; <b>bind</b> doesn’t invoke: it <b>returns a new function</b> with this fixed. Used for callbacks and <b>partial application</b>.</p>
+<ul class="points"><li>A bound function can’t be re-bound: the <b>first bind wins</b></li></ul>
+</div>
+<div class="right">
+<p class="code small">const u = { name: "Riya" };<br>function hi(city) { return this.name + city; }<br>hi.call(u, " Pune");     <span class="c">// now, commas</span><br>hi.apply(u, [" Pune"]);  <span class="c">// now, array</span><br>const h = hi.bind(u);    <span class="c">// new fn, later</span><br><span class="c">// bind polyfill: this + apply + closure</span><br>Function.prototype.myBind =<br>&nbsp;&nbsp;function (ctx, ...a) {<br>&nbsp;&nbsp;&nbsp;&nbsp;const fn = this;<br>&nbsp;&nbsp;&nbsp;&nbsp;return (...b) =&gt; fn.apply(ctx, [...a, ...b]);<br>&nbsp;&nbsp;};</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “bind runs the function too.” bind only returns a new function; you call it.</p>
+<p class="hook"><span class="tag">Video hook:</span> call = now, commas. apply = now, array. bind = new function, later.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="prototype" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 22 · Objects</p>
+<h2>Prototype &amp; prototype chain</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Every object has a hidden internal link, <b>[[Prototype]]</b> (exposed as <b>__proto__</b>), to another object. If a property isn’t found on the object, the engine walks up the <b>prototype chain</b> until <b>null</b>. This is <b>prototypal inheritance</b>: objects inherit from other objects.</p>
+<ul class="points"><li>Every chain ends at <b>Object.prototype</b>, then null</li><li><b>Object.create(proto)</b> sets the prototype you choose</li></ul>
+</div>
+<div class="right">
+<p class="code">const animal = { eats: true };<br>const dog = Object.create(animal);<br>dog.barks = true;<br>dog.eats;    <span class="c">// true, from prototype</span><br>[].__proto__ === Array.prototype;<br><span class="c">// true → that's where map lives</span><br>Object.prototype.__proto__;  <span class="c">// null</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Inheritance needs classes.” Classes use prototypes internally.</p>
+<p class="hook"><span class="tag">Video hook:</span> __proto__ = a hidden link to the parent. Not found? Ask the parent.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="new-class" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 23 · Objects</p>
+<h2>new, constructor functions &amp; class</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>new</b> does 4 steps: creates an empty object, links its prototype to <b>Constructor.prototype</b>, binds <b>this</b> to it and runs the constructor, then returns the object. <b>class</b> is <b>syntactic sugar</b> over constructor functions and prototypes.</p>
+<ul class="points"><li>Methods live on the <b>prototype</b> → shared by all instances</li><li><b>super()</b> must run before using this in a subclass</li></ul>
+</div>
+<div class="right">
+<p class="code">class Animal {<br>&nbsp;&nbsp;constructor(name) { this.name = name; }<br>&nbsp;&nbsp;speak() { return this.name + " ..."; }<br>}<br>class Dog extends Animal {<br>&nbsp;&nbsp;constructor(name) { super(name); }<br>&nbsp;&nbsp;speak() { return this.name + " barks"; }<br>}<br>new Dog("Tommy").speak();<br><span class="c">// "Tommy barks" </span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “JS classes work like Java classes.” Underneath they are prototypes.</p>
+<p class="hook"><span class="tag">Video hook:</span> new = create, link, this, return.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="currying" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 31 · Patterns</p>
+<h2>Currying</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>Currying</b> turns f(a, b, c) into f(a)(b)(c): each call takes one argument and returns a new function that remembers earlier arguments through a <b>closure</b>. It creates <b>reusable, pre-configured functions</b> and supports <b>partial application</b> and <b>function composition</b>.</p>
+<ul class="points"><li>Can also be done with <b>bind</b></li></ul>
+</div>
+<div class="right">
+<p class="code">const discount = pct =&gt; price =&gt;<br>&nbsp;&nbsp;price - (price * pct) / 100;<br>const tenOff = discount(10); <span class="c">// set once</span><br>tenOff(500);   <span class="c">// 450</span><br><span class="c">// infinite currying</span><br>const sum = a =&gt; b =&gt;<br>&nbsp;&nbsp;b === undefined ? a : sum(a + b);<br>sum(1)(2)(3)();   <span class="c">// 6</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Currying is just an interview trick.” It builds reusable functions.</p>
+<p class="hook"><span class="tag">Video hook:</span> discount(10): set once, use again and again.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="memoize" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 32 · Patterns</p>
+<h2>Memoization</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>Memoization</b> <b>caches a function’s result keyed by its arguments</b>, so a repeat call returns instantly. A memoize <b>higher-order function</b> keeps the <b>cache in a closure</b>. Use it only for <b>pure</b>, expensive functions. Trade-off: <b>memory for speed</b>.</p>
+<ul class="points"><li><b>Pure function</b>: same input → same output, no side effects</li><li>React’s <b>useMemo</b> and <b>React.memo</b> use the same idea</li></ul>
+</div>
+<div class="right">
+<p class="code">function memoize(fn) {<br>&nbsp;&nbsp;const cache = {};<br>&nbsp;&nbsp;return function (...args) {<br>&nbsp;&nbsp;&nbsp;&nbsp;const key = JSON.stringify(args);<br>&nbsp;&nbsp;&nbsp;&nbsp;if (key in cache) return cache[key];<br>&nbsp;&nbsp;&nbsp;&nbsp;return (cache[key] = fn(...args));<br>&nbsp;&nbsp;};<br>}<br>const fastSquare = memoize(n =&gt; n * n);</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Memoize every function.” Only pure and expensive ones.</p>
+<p class="hook"><span class="tag">Video hook:</span> Remember the answer; don’t solve the same sum twice.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="debounce-throttle" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 30 · Patterns</p>
+<h2>Debounce vs throttle</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>Debounce</b> waits until events <b>stop firing for X ms</b>; every new event <b>resets the timer</b> (search input, resize, autosave). <b>Throttle</b> runs <b>at most once every X ms</b> and ignores calls in between, which is <b>rate limiting</b> (scroll, mousemove). Both use a <b>closure + setTimeout</b>.</p>
+
+</div>
+<div class="right">
+<p class="code small">function debounce(fn, ms) {<br>&nbsp;&nbsp;let t;<br>&nbsp;&nbsp;return (...a) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;clearTimeout(t);<br>&nbsp;&nbsp;&nbsp;&nbsp;t = setTimeout(() =&gt; fn(...a), ms);<br>&nbsp;&nbsp;};<br>}<br>function throttle(fn, ms) {<br>&nbsp;&nbsp;let wait = false;<br>&nbsp;&nbsp;return (...a) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (wait) return;<br>&nbsp;&nbsp;&nbsp;&nbsp;fn(...a); wait = true;<br>&nbsp;&nbsp;&nbsp;&nbsp;setTimeout(() =&gt; (wait = false), ms);<br>&nbsp;&nbsp;};<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “They’re the same.” Debounce waits for silence; throttle limits the rate.</p>
+<p class="hook"><span class="tag">Video hook:</span> Debounce = run once after the quiet. Throttle = max one per window.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="sec-async" class="sec">
+<p class="num">03</p>
+<h2>Async</h2>
+<p class="list">Event loop · JS engine &amp; V8 · Callback hell &amp; promises · Chaining &amp; errors · async / await · Promise APIs · Promise.all polyfill</p>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="event-loop" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 13 · Async</p>
+<h2>Event loop</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">JS is <b>single-threaded</b> with one <b>call stack</b>. The browser provides <b>Web APIs</b> (setTimeout, DOM events, fetch); finished callbacks wait in queues. The <b>event loop</b> checks: when the call stack is empty, it drains the <b>microtask queue</b> (promises) first, then takes one task from the <b>callback (macrotask) queue</b> (timers, events).</p>
+<ul class="points"><li>Order: <b>sync → all microtasks → one macrotask</b> → microtasks again…</li><li>Endless microtasks can <b>starve</b> the callback queue</li></ul>
+</div>
+<div class="right">
+<p class="code">console.log("start");<br>setTimeout(() =&gt; console.log("timer"), 0);<br>Promise.resolve()<br>&nbsp;&nbsp;.then(() =&gt; console.log("promise"));<br>console.log("end");<br><span class="c">// start → end → promise → timer</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “setTimeout(fn, 1000) runs after exactly 1 s.” That’s a minimum; it runs only when the stack is empty.</p>
+<p class="hook"><span class="tag">Video hook:</span> Dhaba: one chef (stack), helpers (Web APIs), VIP counter (microtasks), manager (event loop).</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="v8" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 14 · Async</p>
+<h2>JS runtime &amp; the V8 engine</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A <b>JS runtime</b> = <b>engine</b> + <b>Web APIs</b> (or Node APIs) + <b>event loop</b> + queues. Chrome and Node use <b>V8</b>. The engine runs in three steps: <b>parsing</b> (tokens → <b>AST</b>), <b>JIT compilation</b>, then <b>execution</b> with a call stack, a memory heap and a <b>garbage collector</b>.</p>
+<ul class="points"><li><b>JIT</b> = interpreter and compiler working together</li></ul>
+</div>
+<div class="right">
+<p class="code"><span class="c">// let total = price * 2;</span><br><span class="c">// 1. Parse: tokens → AST</span><br><span class="c">// 2. Ignition (interpreter) → bytecode</span><br><span class="c">// 3. Hot code → TurboFan → optimised</span><br><span class="c">//    machine code (deopt if types change)</span><br><span class="c">// 4. Execute: call stack + heap</span><br><span class="c">// 5. Orinoco GC: mark-and-sweep</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “JavaScript is purely interpreted.” Modern engines use JIT compilation.</p>
+<p class="hook"><span class="tag">Video hook:</span> A kitchen with a head chef: read the order, prep, cook.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="promises" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 16 · Async</p>
+<h2>Callback hell → Promises</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Callbacks bring <b>callback hell</b> (nested pyramid of doom) and <b>inversion of control</b> (handing our code to another function and trusting it). A <b>Promise</b> is an object representing the <b>eventual completion or failure of an async operation</b>. States: <b>pending → fulfilled / rejected</b>; once settled it’s <b>immutable</b>.</p>
+<ul class="points"><li>We attach callbacks with <b>.then()</b>, so we keep control</li></ul>
+</div>
+<div class="right">
+<p class="code"><span class="c">// callback hell</span><br>createOrder(cart, (id) =&gt; {<br>&nbsp;&nbsp;pay(id, (info) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;showSummary(info);<br>&nbsp;&nbsp;});<br>});<br><span class="c">// promise chain</span><br>createOrder(cart)<br>&nbsp;&nbsp;.then(id =&gt; pay(id))<br>&nbsp;&nbsp;.then(info =&gt; showSummary(info));</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Promises make code synchronous.” The work stays async; it’s just easier to manage.</p>
+<p class="hook"><span class="tag">Video hook:</span> Food-court buzzer: pending → buzzes (fulfilled) or cancelled (rejected).</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="promise-chain" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 17 · Async</p>
+<h2>Creating &amp; chaining promises</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Create one with <b>new Promise((resolve, reject) => …)</b>; the <b>executor runs synchronously</b>. Whatever <b>.then()</b> returns goes to the next .then; if it returns a promise, the chain <b>waits</b> for it. <b>.catch()</b> handles any rejection above it; <b>.finally()</b> always runs.</p>
+<ul class="points"><li>Always <b>return</b> from .then, or the next gets undefined</li></ul>
+</div>
+<div class="right">
+<p class="code small">function bookTicket(seats) {<br>&nbsp;&nbsp;return new Promise((resolve, reject) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (seats &gt; 0) resolve("Booked");<br>&nbsp;&nbsp;&nbsp;&nbsp;else reject(new Error("Sold out"));<br>&nbsp;&nbsp;});<br>}<br>bookTicket(2)<br>&nbsp;&nbsp;.then(msg =&gt; msg + ", paid")<br>&nbsp;&nbsp;.then(s =&gt; console.log(s))  <span class="c">// Booked, paid</span><br>&nbsp;&nbsp;.catch(err =&gt; console.log(err.message))<br>&nbsp;&nbsp;.finally(() =&gt; console.log("done"));</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “The chain stops after catch.” A .then after .catch still runs.</p>
+<p class="hook"><span class="tag">Video hook:</span> A friend’s samosa promise: kept or broken, never both.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="async-await" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 18 · Async</p>
+<h2>async / await</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">An <b>async function always returns a promise</b>. <b>await</b> pauses only that function until the promise settles: it is <b>suspended</b> off the call stack and <b>resumed</b> later as a microtask, so the <b>main thread isn’t blocked</b>. Errors go in <b>try / catch</b>. It is <b>syntactic sugar over promises</b>.</p>
+<ul class="points"><li>Code before the first await runs <b>synchronously</b></li><li>Run in parallel: <b>Promise.all([a(), b()])</b></li><li>await inside forEach isn’t awaited → use <b>for…of</b></li></ul>
+</div>
+<div class="right">
+<p class="code">async function dinner() {<br>&nbsp;&nbsp;try {<br>&nbsp;&nbsp;&nbsp;&nbsp;const pizza = await orderPizza();<br>&nbsp;&nbsp;&nbsp;&nbsp;const drink = await orderDrink();<br>&nbsp;&nbsp;&nbsp;&nbsp;return pizza + drink;<br>&nbsp;&nbsp;} catch (err) {<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log("failed:", err.message);<br>&nbsp;&nbsp;}<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “await stops the whole program.” Only that async function pauses.</p>
+<p class="hook"><span class="tag">Video hook:</span> Microwave: your dish waits, the kitchen keeps working.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="promise-apis">
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+<p class="eyebrow">Ep 19 · Async</p>
+<h2>Promise APIs</h2>
+</div>
+<table>
+<tr><th style="width:21%">Method</th><th>Resolves with</th><th>Rejects when</th><th style="width:24%">Use case</th></tr>
+<tr><td class="k">Promise.all</td><td>All fulfil → array of values, <b>input order</b></td><td>First rejection (<b>fail fast</b>)</td><td>Need every result</td></tr>
+<tr><td class="k">Promise.allSettled</td><td>All settle → [{status, value / reason}]</td><td>Never</td><td>Show what succeeded</td></tr>
+<tr><td class="k">Promise.race</td><td>First to <b>settle</b>, if it fulfilled</td><td>First to settle, if it rejected</td><td>Timeouts</td></tr>
+<tr><td class="k">Promise.any</td><td>First to <b>fulfil</b></td><td>All reject → <b>AggregateError</b></td><td>Fastest of mirrors</td></tr>
+</table>
+<div class="strip" style="margin-top:36px">
+<p class="dont"><span class="tag">Don’t say:</span> “race and any are the same.” race takes the first <i>settled</i> (success or error); any takes the first <i>success</i>.</p>
+<p class="hook"><span class="tag">Video hook:</span> trip with friends. all = go only if everyone says yes; allSettled = hear everyone; race = first reply; any = first yes.</p>
+</div>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="promise-all-impl" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 34 · Polyfill</p>
+<h2>Write Promise.all yourself</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Return a <b>new Promise</b>. Loop with the index, wrap each item in <b>Promise.resolve</b> (handles plain values), store each result at the <b>same index</b> to keep <b>input order</b>, count fulfilled ones and <b>resolve when count === length</b>. <b>Reject immediately</b> on the first failure. Empty array → resolve [] at once.</p>
+
+</div>
+<div class="right">
+<p class="code small">function promiseAll(list) {<br>&nbsp;&nbsp;return new Promise((resolve, reject) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;const out = [];<br>&nbsp;&nbsp;&nbsp;&nbsp;let done = 0;<br>&nbsp;&nbsp;&nbsp;&nbsp;if (!list.length) return resolve(out);<br>&nbsp;&nbsp;&nbsp;&nbsp;list.forEach((p, i) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Promise.resolve(p).then(v =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;out[i] = v;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (++done === list.length) resolve(out);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}, reject);<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;});<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Results come in the order they finish.” They come in input order.</p>
+<p class="hook"><span class="tag">Video hook:</span> results[i] keeps order; a counter tells you when all are back.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="sec-data" class="sec">
+<p class="num">04</p>
+<h2>Data, syntax &amp; the browser</h2>
+<p class="list">== vs === · Copying objects · Destructuring, spread, rest · ?. and ?? · Map, Set, WeakMap · Event bubbling &amp; delegation · Polyfills · IIFE, modules, strict mode</p>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="equality" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 24 · Data</p>
+<h2>== vs ===, coercion, truthy / falsy</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>==</b> (loose equality) performs <b>type coercion</b> before comparing. <b>===</b> (strict equality) compares <b>type and value with no conversion</b>; use it by default. There are exactly <b>8 falsy values</b>: false, 0, -0, 0n, "", null, undefined, NaN. Everything else is <b>truthy</b>.</p>
+<ul class="points"><li>typeof null === "object" is a legacy bug</li></ul>
+</div>
+<div class="right">
+<p class="code">0 == "0";           <span class="c">// true  (coercion)</span><br>0 === "0";          <span class="c">// false</span><br>null == undefined;  <span class="c">// true</span><br>null == 0;          <span class="c">// false</span><br>NaN === NaN;        <span class="c">// false → Number.isNaN</span><br>"5" + 2;            <span class="c">// "52"</span><br>"5" - 2;            <span class="c">// 3</span><br>Boolean([]);        <span class="c">// true ([] is truthy)</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “They’re the same, just style.” == converts types; that’s the real difference.</p>
+<p class="hook"><span class="tag">Video hook:</span> === always. NaN isn’t even equal to itself.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="copy" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 25 · Data</p>
+<h2>Primitive vs reference, shallow vs deep copy</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>Primitives</b> are <b>copied by value</b>. Objects and arrays are <b>copied by reference</b>: both variables point to the <b>same object in heap memory</b>. Spread and Object.assign make a <b>shallow copy</b> (nested objects stay shared). <b>structuredClone</b> makes a <b>deep copy</b>.</p>
+<ul class="points"><li><b>Object.freeze</b> is shallow too</li><li>JSON.parse(JSON.stringify()) drops functions and undefined, turns Dates into strings</li></ul>
+</div>
+<div class="right">
+<p class="code">const a = { addr: { city: "Pune" } };<br>const b = a;                  <span class="c">// same ref</span><br>const c = { ...a };           <span class="c">// shallow</span><br>const d = structuredClone(a); <span class="c">// deep</span><br>c.addr.city = "Delhi";<br>a.addr.city;   <span class="c">// "Delhi" (shared nested)</span><br>d.addr.city;   <span class="c">// "Pune" </span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Spread makes a full copy.” Only the top level.</p>
+<p class="hook"><span class="tag">Video hook:</span> Copying the address, not the house.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="destructure" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 26 · Syntax</p>
+<h2>Destructuring, spread &amp; rest</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>Destructuring</b> unpacks values: arrays <b>by position</b>, objects <b>by key</b>, with renaming and <b>defaults</b>. Both use “…”: <b>spread expands</b> an iterable or object into elements (copy, merge); <b>rest collects</b> the remaining items into an array or object and must come <b>last</b>.</p>
+<ul class="points"><li>Rest parameters replace the old <b>arguments</b> object</li></ul>
+</div>
+<div class="right">
+<p class="code">const [first, , third = 0] = [10, 20];<br><span class="c">// first = 10, third = 0 (default)</span><br>const { name: n, age = 18 } = user;<br>const merged = { ...base, theme: "dark" };<br>function sum(...nums) {          <span class="c">// rest</span><br>&nbsp;&nbsp;return nums.reduce((a, b) =&gt; a + b, 0);<br>}<br>const { id, ...others } = user;  <span class="c">// rest</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Default values apply to null too.” Only to undefined.</p>
+<p class="hook"><span class="tag">Video hook:</span> Spread = scatter out. Rest = gather in.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="optional-nullish" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 27 · Syntax</p>
+<h2>Optional chaining ?. &amp; nullish coalescing ??</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>?.</b> <b>short-circuits</b> and returns <b>undefined</b> instead of throwing a TypeError when the value before it is null or undefined; it works for properties, indexes and calls. <b>||</b> falls back on <b>any falsy</b> value; <b>??</b> falls back <b>only on null or undefined</b>. Use ?? when 0, "" or false are valid.</p>
+<ul class="points"><li>&& returns the first falsy value, else the last → React conditional rendering</li></ul>
+</div>
+<div class="right">
+<p class="code">const user = { profile: null, score: 0 };<br>user.profile?.name;   <span class="c">// undefined, no error</span><br>user.getAge?.();      <span class="c">// undefined</span><br>user.score || 10;     <span class="c">// 10  (0 is falsy)</span><br>user.score ?? 10;     <span class="c">// 0   (0 is kept)</span><br>isAdmin &amp;&amp; showPanel(); <span class="c">// runs if truthy</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “|| and ?? are the same.” ?? only reacts to null and undefined.</p>
+<p class="hook"><span class="tag">Video hook:</span> ?. = stop if null. ?? = only null / undefined. || = any falsy.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="map-set" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 28 · Data</p>
+<h2>Map, Set, WeakMap</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A <b>Map</b> accepts <b>keys of any type</b>, keeps <b>insertion order</b>, has .size and is iterable; plain object keys are converted to strings. A <b>Set</b> stores only <b>unique values</b>. <b>WeakMap</b> keys must be objects and are held <b>weakly</b>: with no other reference, the <b>garbage collector</b> removes the entry. It’s <b>not iterable</b>.</p>
+<ul class="points"><li>WeakMap use: cache or private data per object, <b>no memory leak</b></li></ul>
+</div>
+<div class="right">
+<p class="code">const m = new Map();<br>m.set({ id: 1 }, "object as key");<br>m.size;                      <span class="c">// 1</span><br>[...new Set([1, 1, 2, 3])];  <span class="c">// [1, 2, 3]</span><br>const meta = new WeakMap();<br>let el = { node: "div" };<br>meta.set(el, "data");<br>el = null;  <span class="c">// entry can be GC'd</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “WeakMap is a faster Map.” It exists to prevent memory leaks.</p>
+<p class="hook"><span class="tag">Video hook:</span> Map = any key, order kept. Set = unique only.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="events-dom" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 29 · Browser</p>
+<h2>Event propagation &amp; delegation</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A DOM event moves in 3 phases: <b>capturing</b> (window → target), <b>target</b>, then <b>bubbling</b> (target → window). Listeners run on bubbling by default; { capture: true } for capturing. <b>Event delegation</b>: one listener on the parent handles children via <b>event.target</b>, so fewer listeners and new items work too.</p>
+<ul class="points"><li><b>e.target</b> = what was clicked; <b>e.currentTarget</b> = where the listener is</li><li><b>stopPropagation()</b> stops travel; <b>preventDefault()</b> stops the default action</li></ul>
+</div>
+<div class="right">
+<p class="code">list.addEventListener("click", (e) =&gt; {<br>&nbsp;&nbsp;if (e.target.matches("li")) {<br>&nbsp;&nbsp;&nbsp;&nbsp;console.log(e.target.textContent);<br>&nbsp;&nbsp;}<br>});<br><span class="c">// one listener for every &lt;li&gt;,</span><br><span class="c">// even ones added later</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “The event only fires on that element.” It bubbles up through the ancestors.</p>
+<p class="hook"><span class="tag">Video hook:</span> Bubbling = bottom to top (default). Capturing = top to bottom.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="polyfills" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 33 · Polyfill</p>
+<h2>Polyfills: map, filter, reduce</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A <b>polyfill</b> implements a <b>missing feature using older JavaScript</b> so it works in old browsers. Put it on <b>Array.prototype</b> so every array gets it. Use a <b>regular function, not an arrow</b>, so <b>this</b> is the array. Call the callback with (item, index, array).</p>
+<ul class="points"><li>filter: push only when the callback returns true</li><li>reduce: no initial value → start from arr[0]</li></ul>
+</div>
+<div class="right">
+<p class="code">Array.prototype.myMap = function (cb) {<br>&nbsp;&nbsp;const out = [];<br>&nbsp;&nbsp;for (let i = 0; i &lt; this.length; i++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;out.push(cb(this[i], i, this));<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;return out;<br>};<br>[1, 2, 3].myMap(x =&gt; x * 2);  <span class="c">// [2, 4, 6]</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “A polyfill is a library.” It’s plain JS that fills in a missing feature.</p>
+<p class="hook"><span class="tag">Video hook:</span> Feature missing? Write it yourself.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="modules-strict" class="topic">
+<div class="head">
+<p class="eyebrow">Ep 35 · Modules</p>
+<h2>IIFE, ES modules vs CommonJS, strict mode</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">An <b>IIFE</b> (Immediately Invoked Function Expression) runs at once and creates a <b>private scope</b>, so nothing leaks to global. <b>ES modules</b> (import / export) are <b>static</b>, enable <b>tree-shaking</b> and are the standard. <b>CommonJS</b> (require / module.exports) loads <b>at runtime</b>. <b>"use strict"</b> turns silent mistakes into errors.</p>
+<ul class="points"><li>Strict mode: no implicit globals, this is undefined in plain calls; ES modules are strict by default</li></ul>
+</div>
+<div class="right">
+<p class="code">(function () {<br>&nbsp;&nbsp;const secret = 42;   <span class="c">// private scope</span><br>})();<br><span class="c">// ES module</span><br>export const add = (a, b) =&gt; a + b;<br>import { add } from "./math.js";<br><span class="c">// CommonJS</span><br>module.exports = { add };<br>const { add } = require("./math");</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “import and require are the same.” ESM is static; CommonJS loads at runtime.</p>
+<p class="hook"><span class="tag">Video hook:</span> IIFE = run now, keep scope private.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="traps-rules">
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+<p class="eyebrow">JS Traps · Ep 1–5</p>
+<h2>14 trap rules to quote</h2>
+</div>
+<div class="rules"><p><span style="font-weight:700;color:#14213D">Use ===.</span> == turns objects → primitive → number</p><p><span style="font-weight:700;color:#14213D">Sort numbers with a comparator.</span> arr.sort((a, b) => a - b); default sort compares strings</p><p><span style="font-weight:700;color:#14213D">Never map(parseInt).</span> ["1","2","3"].map(parseInt) → [1, NaN, NaN]; use map(Number)</p><p><span style="font-weight:700;color:#14213D">Money in integers.</span> 0.1 + 0.2 !== 0.3; use paise or BigInt</p><p><span style="font-weight:700;color:#14213D">Async callback in a loop → let.</span> var gives 3 3 3, let gives 0 1 2</p><p><span style="font-weight:700;color:#14213D">let x = y = 10 leaks y.</span> y becomes an implicit global</p><p><span style="font-weight:700;color:#14213D">No line break after return.</span> ASI inserts ; → returns undefined</p><p><span style="font-weight:700;color:#14213D">Methods that use this: not arrows.</span> write show() { }, not show: () =&gt; { }</p><p><span style="font-weight:700;color:#14213D">Passing obj.method loses this.</span> use obj.method.bind(obj) or () =&gt; obj.method()</p><p><span style="font-weight:700;color:#14213D">bind works once.</span> the first bind wins</p><p><span style="font-weight:700;color:#14213D">Promise executor is sync.</span> resolve() doesn’t return or stop the function</p><p><span style="font-weight:700;color:#14213D">No await inside forEach.</span> use for…of with await</p><p><span style="font-weight:700;color:#14213D">Objects as keys → Map.</span> object keys become strings; integer keys sort first</p><p><span style="font-weight:700;color:#14213D">freeze and spread are shallow.</span> structuredClone for a deep copy</p></div>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="output-order">
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+<p class="eyebrow">Ep 36 + Traps · Output questions</p>
+<h2>Predict, then say the reason in one line</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div class="card" style="gap:12px"><h3>Loop + var</h3><p class="code small">for (var i = 0; i &lt; 3; i++)<br>&nbsp;&nbsp;setTimeout(() =&gt; console.log(i));</p><p style="font-size:24px;color:#14213D"><b>3 3 3</b>: one function-scoped i, read after the loop ends.</p></div><div class="card" style="gap:12px"><h3>Event loop order</h3><p class="code small">console.log(1);<br>setTimeout(() =&gt; console.log(2));<br>Promise.resolve().then(() =&gt; console.log(3));<br>console.log(4);</p><p style="font-size:24px;color:#14213D"><b>1 4 3 2</b>: sync → microtask → macrotask.</p></div><div class="card" style="gap:12px"><h3>this in arrow vs method</h3><p class="code small">const o = { n: "a",<br>&nbsp;&nbsp;arrow: () =&gt; this.n,<br>&nbsp;&nbsp;reg() { return this.n; } };<br>o.arrow(); o.reg();</p><p style="font-size:24px;color:#14213D"><b>undefined, "a"</b>: arrow uses lexical this.</p></div><div class="card" style="gap:12px"><h3>async before await</h3><p class="code small">async function f() {<br>&nbsp;&nbsp;console.log("a1"); await null;<br>&nbsp;&nbsp;console.log("a2"); }<br>f(); console.log("s");</p><p style="font-size:24px;color:#14213D"><b>a1 s a2</b>: code before the first await is sync.</p></div></div>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="rapid-fire">
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px">
+<p class="eyebrow">60-second rapid fire</p>
+<h2>One line each, out loud</h2>
+</div>
+<table class="tight" style="font-size:24px"><tr><th style="width:28%">Term</th><th>Say this</th></tr><tr><td class="k">Execution context</td><td>Environment where code runs: memory component + thread of execution</td></tr><tr><td class="k">Hoisting</td><td>Declarations allocated in the memory phase before execution</td></tr><tr><td class="k">TDZ</td><td>Time between hoisting and initialization of let / const</td></tr><tr><td class="k">Scope chain</td><td>Chain of lexical environments used for variable lookup</td></tr><tr><td class="k">Closure</td><td>A function bundled with its lexical environment</td></tr><tr><td class="k">this</td><td>Decided by the call site; arrow functions use lexical this</td></tr><tr><td class="k">Prototype chain</td><td>Property lookup through [[Prototype]] links up to null</td></tr><tr><td class="k">Event loop</td><td>Moves callbacks to the empty call stack, microtasks first</td></tr><tr><td class="k">Promise</td><td>Object for the eventual completion or failure of async work</td></tr><tr><td class="k">Shallow vs deep copy</td><td>Top level only vs every nested level</td></tr><tr><td class="k">Debounce vs throttle</td><td>Run after silence vs at most once per interval</td></tr></table>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="sec-poly" class="sec">
+<p class="num">05</p>
+<h2>Polyfills to write by hand</h2>
+<p class="list">Arrays: filter, reduce, find, some, every, flat · Functions: call, apply, once, curry, compose · Objects: new, instanceof, create, assign, deep clone, deep equal · Promises: allSettled, race, any, a basic Promise · Utilities: EventEmitter, retry, concurrency limit, setInterval, stringify</p>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-filter-reduce" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>filter &amp; reduce</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Both go on <b>Array.prototype</b> as <b>regular functions</b>, so <b>this</b> is the array. filter pushes the <b>original item</b> when the <b>predicate is truthy</b>. reduce carries an <b>accumulator</b>; with no initial value, the <b>first element</b> becomes the accumulator and the loop starts at index 1.</p>
+<ul class="points"><li>Real reduce on an <b>empty array with no init</b> throws a TypeError</li></ul>
+</div>
+<div class="right">
+<p class="code small">Array.prototype.myFilter = function (cb) {<br>&nbsp;&nbsp;const out = [];<br>&nbsp;&nbsp;for (let i = 0; i &lt; this.length; i++)<br>&nbsp;&nbsp;&nbsp;&nbsp;if (cb(this[i], i, this)) out.push(this[i]);<br>&nbsp;&nbsp;return out;<br>};<br>Array.prototype.myReduce = function (cb, init) {<br>&nbsp;&nbsp;let i = 0, acc = init;<br>&nbsp;&nbsp;if (arguments.length &lt; 2) acc = this[i++];<br>&nbsp;&nbsp;for (; i &lt; this.length; i++)<br>&nbsp;&nbsp;&nbsp;&nbsp;acc = cb(acc, this[i], i, this);<br>&nbsp;&nbsp;return acc;<br>};</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “I’ll check if init is undefined.” undefined can be passed on purpose; check arguments.length.</p>
+<p class="hook"><span class="tag">Remember:</span> filter keeps the item. reduce carries the bag.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-find-some-every" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>find, some, every, forEach</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">find, some and every <b>short-circuit</b>: they stop at the first answer. <b>find</b> returns the first matching <b>element</b>, or undefined. <b>some</b> returns true on the first match. <b>every</b> returns false on the first failure.</p>
+<ul class="points"><li><b>forEach</b>: same loop, only call cb, return undefined. break can’t stop it</li><li><b>includes</b> finds NaN; indexOf does not</li></ul>
+</div>
+<div class="right">
+<p class="code small">Array.prototype.myFind = function (cb) {<br>&nbsp;&nbsp;for (let i = 0; i &lt; this.length; i++)<br>&nbsp;&nbsp;&nbsp;&nbsp;if (cb(this[i], i, this)) return this[i];<br>};<br>Array.prototype.mySome = function (cb) {<br>&nbsp;&nbsp;for (let i = 0; i &lt; this.length; i++)<br>&nbsp;&nbsp;&nbsp;&nbsp;if (cb(this[i], i, this)) return true;<br>&nbsp;&nbsp;return false;<br>};<br>Array.prototype.myEvery = function (cb) {<br>&nbsp;&nbsp;for (let i = 0; i &lt; this.length; i++)<br>&nbsp;&nbsp;&nbsp;&nbsp;if (!cb(this[i], i, this)) return false;<br>&nbsp;&nbsp;return true;<br>};</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “every on an empty array is false.” It is true, and some on an empty array is false.</p>
+<p class="hook"><span class="tag">Remember:</span> some = one yes is enough. every = one no is enough.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-flat" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Array.prototype.flat</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">flat returns a <b>new array</b> with nested arrays opened up to a given <b>depth</b> (default 1). I solve it with <b>recursion</b>: if the item is an array and depth is left, flatten it with <b>depth - 1</b>; otherwise push it as it is.</p>
+<ul class="points"><li>Check with <b>Array.isArray</b>, not typeof (arrays are “object”)</li><li>Real flat also skips empty slots</li></ul>
+</div>
+<div class="right">
+<p class="code small">Array.prototype.myFlat = function (depth = 1) {<br>&nbsp;&nbsp;const out = [];<br>&nbsp;&nbsp;for (const x of this) {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (Array.isArray(x) &amp;&amp; depth &gt; 0)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;out.push(...x.myFlat(depth - 1));<br>&nbsp;&nbsp;&nbsp;&nbsp;else out.push(x);<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;return out;<br>};<br>[1, [2, [3, [4]]]].myFlat();<br><span class="c">// [1, 2, [3, [4]]]</span><br>[1, [2, [3, [4]]]].myFlat(Infinity);<br><span class="c">// [1, 2, 3, 4]</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “flat flattens everything.” The default depth is only 1; pass Infinity for all levels.</p>
+<p class="hook"><span class="tag">Remember:</span> Open one box per depth. No depth left? Keep the box closed.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-call-apply" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>call &amp; apply</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">The trick is <b>implicit binding</b>: in obj.fn(), this is obj. So I attach the function to the context as a <b>temporary property</b>, call it as a <b>method</b>, delete the property and return the result. A <b>Symbol</b> key avoids overwriting an existing property.</p>
+<ul class="points"><li>null / undefined context → <b>globalThis</b> (non-strict behaviour)</li><li>apply is the same, with args as an <b>array</b></li></ul>
+</div>
+<div class="right">
+<p class="code small">Function.prototype.myCall =<br>&nbsp;&nbsp;function (ctx, ...args) {<br>&nbsp;&nbsp;&nbsp;&nbsp;ctx = ctx == null ? globalThis : Object(ctx);<br>&nbsp;&nbsp;&nbsp;&nbsp;const key = Symbol();<br>&nbsp;&nbsp;&nbsp;&nbsp;ctx[key] = this;     <span class="c">// this = the function</span><br>&nbsp;&nbsp;&nbsp;&nbsp;const result = ctx[key](...args);<br>&nbsp;&nbsp;&nbsp;&nbsp;delete ctx[key];<br>&nbsp;&nbsp;&nbsp;&nbsp;return result;<br>&nbsp;&nbsp;};<br>Function.prototype.myApply =<br>&nbsp;&nbsp;function (ctx, args) {<br>&nbsp;&nbsp;&nbsp;&nbsp;return this.myCall(ctx, ...(args ?? []));<br>&nbsp;&nbsp;};</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “I’ll use bind or apply inside.” The interviewer usually wants it without them.</p>
+<p class="hook"><span class="tag">Remember:</span> Borrow a seat: attach, call, remove.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-new-instanceof" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>new &amp; instanceof</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>new</b>: create an object linked to <b>Fn.prototype</b>, run the constructor with <b>this</b> set to it, and return it unless the constructor <b>returns its own object</b>. <b>instanceof</b>: walk up the <b>prototype chain</b> and check whether Fn.prototype appears.</p>
+<ul class="points"><li><b>Object(x) === x</b> is a short test for “x is an object”</li><li>myNew fails on a <b>class</b>, which can’t be called without new; use Reflect.construct</li></ul>
+</div>
+<div class="right">
+<p class="code small">function myNew(Fn, ...args) {<br>&nbsp;&nbsp;const obj = Object.create(Fn.prototype);<br>&nbsp;&nbsp;const res = Fn.apply(obj, args);<br>&nbsp;&nbsp;return Object(res) === res ? res : obj;<br>}<br>function myInstanceOf(obj, Fn) {<br>&nbsp;&nbsp;if (Object(obj) !== obj) return false;<br>&nbsp;&nbsp;let p = Object.getPrototypeOf(obj);<br>&nbsp;&nbsp;while (p) {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (p === Fn.prototype) return true;<br>&nbsp;&nbsp;&nbsp;&nbsp;p = Object.getPrototypeOf(p);<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;return false;<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “instanceof checks the constructor name.” It compares prototype links.</p>
+<p class="hook"><span class="tag">Remember:</span> new = create, link, run, return. instanceof = climb until null.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-create-assign" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Object.create &amp; Object.assign</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>Object.create(proto)</b> returns an empty object whose <b>[[Prototype]]</b> is proto. The classic polyfill uses a <b>temporary constructor</b>. <b>Object.assign</b> copies <b>own enumerable</b> properties into the target, <b>mutates and returns the target</b>, and is a <b>shallow copy</b>.</p>
+<ul class="points"><li>null / undefined sources are <b>skipped</b></li><li>Limits: myCreate(null) doesn’t work, and real assign also copies symbol keys</li></ul>
+</div>
+<div class="right">
+<p class="code small">function myCreate(proto) {<br>&nbsp;&nbsp;function F() {}<br>&nbsp;&nbsp;F.prototype = proto;<br>&nbsp;&nbsp;return new F();<br>}<br>function myAssign(target, ...sources) {<br>&nbsp;&nbsp;if (target == null) throw new TypeError();<br>&nbsp;&nbsp;const to = Object(target);<br>&nbsp;&nbsp;for (const src of sources)<br>&nbsp;&nbsp;&nbsp;&nbsp;for (const k of Object.keys(src ?? {}))<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to[k] = src[k];<br>&nbsp;&nbsp;return to;<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Object.assign returns a new object.” It changes the first argument; pass {} first to avoid that.</p>
+<p class="hook"><span class="tag">Remember:</span> Later sources win when keys clash.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-deep-clone" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Deep clone</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Use <b>recursion</b>: return <b>primitives</b> as they are, and for each object or array build a new one and clone every key. A <b>WeakMap</b> stores original → copy, so <b>circular references</b> return the existing copy instead of causing a stack overflow.</p>
+<ul class="points"><li>In real code: <b>structuredClone</b> (it throws on functions)</li><li>Map, Set and RegExp need their own cases</li></ul>
+</div>
+<div class="right">
+<p class="code small">function deepClone(v, seen = new WeakMap()) {<br>&nbsp;&nbsp;if (Object(v) !== v) return v;  <span class="c">// primitive</span><br>&nbsp;&nbsp;if (typeof v === "function") return v;<br>&nbsp;&nbsp;if (v instanceof Date) return new Date(v);<br>&nbsp;&nbsp;if (seen.has(v)) return seen.get(v);<br>&nbsp;&nbsp;const out = Array.isArray(v) ? [] : {};<br>&nbsp;&nbsp;seen.set(v, out);      <span class="c">// before recursion</span><br>&nbsp;&nbsp;for (const k of Object.keys(v))<br>&nbsp;&nbsp;&nbsp;&nbsp;out[k] = deepClone(v[k], seen);<br>&nbsp;&nbsp;return out;<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “A JSON round trip is a deep clone.” It drops undefined and functions, and throws on cycles.</p>
+<p class="hook"><span class="tag">Remember:</span> Photocopy every page, and keep a register of pages already copied.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-deep-equal" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Deep equal</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">=== on objects compares only <b>references</b>. Deep equal compares <b>structure</b>: same value → true; one side primitive → false; different number of keys → false; otherwise every key must exist in both and be <b>recursively equal</b>.</p>
+<ul class="points"><li><b>Object.is</b> treats NaN as equal to NaN</li><li>Date, Map and circular objects need extra cases</li></ul>
+</div>
+<div class="right">
+<p class="code small">function deepEqual(a, b) {<br>&nbsp;&nbsp;if (Object.is(a, b)) return true;<br>&nbsp;&nbsp;if (Object(a) !== a || Object(b) !== b)<br>&nbsp;&nbsp;&nbsp;&nbsp;return false;<br>&nbsp;&nbsp;if (Array.isArray(a) !== Array.isArray(b))<br>&nbsp;&nbsp;&nbsp;&nbsp;return false;<br>&nbsp;&nbsp;const ka = Object.keys(a), kb = Object.keys(b);<br>&nbsp;&nbsp;if (ka.length !== kb.length) return false;<br>&nbsp;&nbsp;return ka.every(k =&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Object.hasOwn(b, k) &amp;&amp; deepEqual(a[k], b[k]));<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “I’ll compare JSON strings.” The same keys in a different order give different strings.</p>
+<p class="hook"><span class="tag">Remember:</span> Same object? Same type? Same key count? Then go inside.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-settled-race" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Promise.allSettled &amp; race</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>allSettled</b> never rejects: I turn each promise into one that <b>always fulfils</b> with { status, value } or { status, reason }, then pass them to Promise.all. <b>race</b> attaches the same resolve and reject to every promise; the <b>first to settle</b> wins, because a promise <b>settles only once</b>.</p>
+<ul class="points"><li>race([]) stays <b>pending forever</b></li><li>Timeout pattern: race the request against a timer that rejects</li></ul>
+</div>
+<div class="right">
+<p class="code small">function allSettled(list) {<br>&nbsp;&nbsp;return Promise.all(list.map(p =&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Promise.resolve(p).then(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value =&gt; ({ status: "fulfilled", value }),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reason =&gt; ({ status: "rejected", reason })<br>&nbsp;&nbsp;&nbsp;&nbsp;)));<br>}<br>function race(list) {<br>&nbsp;&nbsp;return new Promise((resolve, reject) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;for (const p of list)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Promise.resolve(p).then(resolve, reject);<br>&nbsp;&nbsp;});<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “race cancels the slower promises.” They keep running; their results are ignored.</p>
+<p class="hook"><span class="tag">Remember:</span> allSettled = full attendance report. race = first reply, good or bad.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-any" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Promise.any</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">any is the <b>mirror image of all</b>: resolve on the <b>first fulfilment</b>, count the <b>rejections</b>, and reject only when every promise has failed, with an <b>AggregateError</b> that holds all the errors in input order.</p>
+<ul class="points"><li>any([]) <b>rejects</b> at once; all([]) resolves with []</li></ul>
+</div>
+<div class="right">
+<p class="code small">function any(list) {<br>&nbsp;&nbsp;return new Promise((resolve, reject) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;const errors = [];<br>&nbsp;&nbsp;&nbsp;&nbsp;let failed = 0;<br>&nbsp;&nbsp;&nbsp;&nbsp;const fail = () =&gt; reject(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new AggregateError(errors, "All failed"));<br>&nbsp;&nbsp;&nbsp;&nbsp;if (!list.length) return fail();<br>&nbsp;&nbsp;&nbsp;&nbsp;list.forEach((p, i) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Promise.resolve(p).then(resolve, e =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errors[i] = e;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (++failed === list.length) fail();<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;});<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “any rejects on the first failure.” That is all. any waits for one success.</p>
+<p class="hook"><span class="tag">Remember:</span> all counts successes. any counts failures.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-promise-state" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Basic Promise, part 1: state</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A promise is a <b>state machine</b>: <b>pending</b> moves once to <b>fulfilled</b> or <b>rejected</b>. It stores the state, the value and a list of <b>waiting callbacks</b>. The <b>executor runs synchronously</b>, and an error thrown inside it <b>rejects</b> the promise.</p>
+<ul class="points"><li>The pending check is what makes a settled promise <b>immutable</b></li><li>Simplified: real resolve() also unwraps a promise passed to it</li></ul>
+</div>
+<div class="right">
+<p class="code small">class MyPromise {<br>&nbsp;&nbsp;state = "pending";<br>&nbsp;&nbsp;waiting = [];<br>&nbsp;&nbsp;constructor(executor) {<br>&nbsp;&nbsp;&nbsp;&nbsp;const settle = state =&gt; value =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (this.state !== "pending") return;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.state = state;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.value = value;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.waiting.forEach(run =&gt; run());<br>&nbsp;&nbsp;&nbsp;&nbsp;};<br>&nbsp;&nbsp;&nbsp;&nbsp;const reject = settle("rejected");<br>&nbsp;&nbsp;&nbsp;&nbsp;try { executor(settle("fulfilled"), reject); }<br>&nbsp;&nbsp;&nbsp;&nbsp;catch (err) { reject(err); }<br>&nbsp;&nbsp;}<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “The executor runs asynchronously.” It runs immediately; only the then callbacks are async.</p>
+<p class="hook"><span class="tag">Remember:</span> One switch that flips once, plus a waiting list.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-promise-then" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Basic Promise, part 2: then</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>then</b> returns a <b>new promise</b>, which is what makes <b>chaining</b> work. Callbacks run as <b>microtasks</b>. If the callback returns a value, the new promise resolves with it; if it returns a promise, we <b>wait for it</b>; if it throws, the new promise <b>rejects</b>.</p>
+<ul class="points"><li><b>catch(fn)</b> is just then(undefined, fn)</li><li>The default onErr <b>rethrows</b>, so errors travel down to the next catch</li></ul>
+</div>
+<div class="right">
+<p class="code small tiny">MyPromise.prototype.then = function (<br>&nbsp;&nbsp;onOk = v =&gt; v, onErr = e =&gt; { throw e; }) {<br>&nbsp;&nbsp;return new MyPromise((resolve, reject) =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;const run = () =&gt; queueMicrotask(() =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const ok = this.state === "fulfilled";<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const r = (ok ? onOk : onErr)(this.value);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (r instanceof MyPromise)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r.then(resolve, reject);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else resolve(r);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} catch (err) { reject(err); }<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;&nbsp;&nbsp;if (this.state === "pending")<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.waiting.push(run);<br>&nbsp;&nbsp;&nbsp;&nbsp;else run();<br>&nbsp;&nbsp;});<br>};</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “then returns the same promise.” It always returns a new one.</p>
+<p class="hook"><span class="tag">Remember:</span> Pending? Join the waiting list. Settled? Queue a microtask.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-once-compose" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>once, compose &amp; pipe</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>once</b> keeps a flag and the first result in a <b>closure</b>, so later calls return the <b>saved result</b>. <b>compose</b> combines functions from <b>right to left</b> with reduceRight; <b>pipe</b> does the same from <b>left to right</b> with reduce.</p>
+<ul class="points"><li>once use case: <b>initialise</b> a connection, ignore a <b>double click</b> on Pay</li></ul>
+</div>
+<div class="right">
+<p class="code small">function once(fn) {<br>&nbsp;&nbsp;let called = false, result;<br>&nbsp;&nbsp;return function (...args) {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (!called) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;called = true;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result = fn.apply(this, args);<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;return result;<br>&nbsp;&nbsp;};<br>}<br>const compose = (...fns) =&gt; x =&gt;<br>&nbsp;&nbsp;fns.reduceRight((acc, f) =&gt; f(acc), x);<br>const pipe = (...fns) =&gt; x =&gt;<br>&nbsp;&nbsp;fns.reduce((acc, f) =&gt; f(acc), x);</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “once returns undefined the second time.” It returns the first result again.</p>
+<p class="hook"><span class="tag">Remember:</span> compose reads like maths, f(g(x)). pipe reads like steps.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-curry" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Generic curry(fn)</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">curry collects arguments until it has as many as the function expects. <b>fn.length</b> gives the number of <b>declared parameters</b>. Enough arguments → call fn; otherwise return a new function that <b>merges</b> the old and new arguments through a <b>closure</b>.</p>
+<ul class="points"><li>Different from infinite sum(1)(2)(3)(), which stops on an <b>empty call</b></li></ul>
+</div>
+<div class="right">
+<p class="code small">function curry(fn) {<br>&nbsp;&nbsp;return function curried(...args) {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (args.length &gt;= fn.length)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return fn.apply(this, args);<br>&nbsp;&nbsp;&nbsp;&nbsp;return (...more) =&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;curried.apply(this, [...args, ...more]);<br>&nbsp;&nbsp;};<br>}<br>const add = curry((a, b, c) =&gt; a + b + c);<br>add(1)(2)(3);   <span class="c">// 6</span><br>add(1, 2)(3);   <span class="c">// 6</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “It works for any function.” fn.length ignores rest and default parameters.</p>
+<p class="hook"><span class="tag">Remember:</span> Enough arguments? Run. Not enough? Ask for more.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-emitter" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>EventEmitter</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">This is the <b>publish–subscribe (observer) pattern</b>. A <b>Map</b> stores event name → list of listeners. <b>on</b> adds a listener, <b>off</b> removes it by <b>reference</b>, and <b>emit</b> calls each one <b>synchronously</b>, in the order they were added.</p>
+<ul class="points"><li><b>once</b>: register a wrapper that calls off(n, wrapper), then fn</li><li>off needs the <b>same function reference</b>, so keep the listener in a variable</li></ul>
+</div>
+<div class="right">
+<p class="code small">class EventEmitter {<br>&nbsp;&nbsp;map = new Map();<br>&nbsp;&nbsp;get(n) { return this.map.get(n) ?? []; }<br>&nbsp;&nbsp;on(n, fn) {<br>&nbsp;&nbsp;&nbsp;&nbsp;this.map.set(n, [...this.get(n), fn]);<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;off(n, fn) {<br>&nbsp;&nbsp;&nbsp;&nbsp;const l = this.get(n).filter(f =&gt; f !== fn);<br>&nbsp;&nbsp;&nbsp;&nbsp;this.map.set(n, l);<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;emit(n, ...args) {<br>&nbsp;&nbsp;&nbsp;&nbsp;this.get(n).forEach(f =&gt; f(...args));<br>&nbsp;&nbsp;}<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “emit is async.” Listeners run synchronously, in Node’s EventEmitter too.</p>
+<p class="hook"><span class="tag">Remember:</span> YouTube channel: subscribe, unsubscribe, upload.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-retry" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Retry with exponential backoff</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Retry runs an async function again when it fails, up to a <b>maximum number of attempts</b>. <b>Exponential backoff</b> doubles the wait each time, so a struggling server isn’t flooded. The last error is <b>rethrown</b> to the caller.</p>
+<ul class="points"><li>Payments: retry only with an <b>idempotency key</b>, or you may charge twice</li><li>Add random <b>jitter</b> so clients don’t all retry together</li></ul>
+</div>
+<div class="right">
+<p class="code small">const sleep = ms =&gt;<br>&nbsp;&nbsp;new Promise(r =&gt; setTimeout(r, ms));<br>async function retry(fn, times = 3, wait = 500) {<br>&nbsp;&nbsp;for (let i = 1; i &lt;= times; i++) {<br>&nbsp;&nbsp;&nbsp;&nbsp;try {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return await fn();<br>&nbsp;&nbsp;&nbsp;&nbsp;} catch (err) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (i === times) throw err;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;await sleep(wait * 2 ** (i - 1));<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;}<br>}<br>retry(() =&gt; fetch("/api/rates"));</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “return fn() is enough inside try.” Without await, the rejection skips the catch.</p>
+<p class="hook"><span class="tag">Remember:</span> Try, wait 500, try, wait 1000, try, give up.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-limit" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>Run promises with a concurrency limit</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">Promise.all waits for work that has <b>already started</b>. To run at most <b>N at a time</b>, start N <b>workers</b> that share one <b>next index</b>. Each worker takes a task, awaits it, then takes the next. Results go to the <b>same index</b>, so order is kept.</p>
+<ul class="points"><li>next++ is safe: one thread, and no await between the check and the update</li><li>Use case: calling a <b>rate-limited API</b></li></ul>
+</div>
+<div class="right">
+<p class="code small">async function runLimited(tasks, limit) {<br>&nbsp;&nbsp;const out = [];<br>&nbsp;&nbsp;let next = 0;<br>&nbsp;&nbsp;async function worker() {<br>&nbsp;&nbsp;&nbsp;&nbsp;while (next &lt; tasks.length) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const i = next++;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;out[i] = await tasks[i]();<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;await Promise.all(<br>&nbsp;&nbsp;&nbsp;&nbsp;Array.from({ length: limit }, worker));<br>&nbsp;&nbsp;return out;<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Pass an array of promises.” They have already started; pass functions that return promises.</p>
+<p class="hook"><span class="tag">Remember:</span> N billing counters, one queue.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-interval" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>setInterval using setTimeout</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A <b>recursive setTimeout</b> schedules the next run only <b>after the current one finishes</b>, so there is always a full gap between runs. setInterval schedules on a <b>fixed timer</b>, so slow callbacks leave little or no gap.</p>
+<ul class="points"><li>For <b>polling an API</b>, await the request before scheduling the next one</li></ul>
+</div>
+<div class="right">
+<p class="code small">function myInterval(fn, ms) {<br>&nbsp;&nbsp;let id, stopped = false;<br>&nbsp;&nbsp;const tick = () =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;fn();<br>&nbsp;&nbsp;&nbsp;&nbsp;if (!stopped) id = setTimeout(tick, ms);<br>&nbsp;&nbsp;};<br>&nbsp;&nbsp;id = setTimeout(tick, ms);<br>&nbsp;&nbsp;return () =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;stopped = true;<br>&nbsp;&nbsp;&nbsp;&nbsp;clearTimeout(id);<br>&nbsp;&nbsp;};<br>}<br>const stop = myInterval(checkStatus, 1000);<br>stop();   <span class="c">// like clearInterval</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “clearTimeout alone is enough.” If stop is called inside fn, the next tick would still be scheduled.</p>
+<p class="hook"><span class="tag">Remember:</span> Finish the job, then set the next alarm.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-stringify" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill</p>
+<h2>JSON.stringify (basic)</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">It is <b>recursion by type</b>: strings get quotes, numbers and booleans become text, arrays and objects recurse. <b>undefined</b> and <b>functions</b> are <b>dropped from objects</b> but become <b>null in arrays</b>. NaN and Infinity become null.</p>
+<ul class="points"><li>Left out here: escaping quotes inside strings, Date / <b>toJSON</b>, Symbol and BigInt</li></ul>
+</div>
+<div class="right">
+<p class="code small tiny">function stringify(v) {<br>&nbsp;&nbsp;if (v === undefined || typeof v === "function")<br>&nbsp;&nbsp;&nbsp;&nbsp;return undefined;<br>&nbsp;&nbsp;if (typeof v === "string") return `"${v}"`;<br>&nbsp;&nbsp;if (v === null || typeof v === "boolean")<br>&nbsp;&nbsp;&nbsp;&nbsp;return String(v);<br>&nbsp;&nbsp;if (typeof v === "number")<br>&nbsp;&nbsp;&nbsp;&nbsp;return Number.isFinite(v) ? `${v}` : "null";<br>&nbsp;&nbsp;if (Array.isArray(v))<br>&nbsp;&nbsp;&nbsp;&nbsp;return `[${v.map(x =&gt; stringify(x) ?? "null")}]`;<br>&nbsp;&nbsp;const parts = Object.keys(v)<br>&nbsp;&nbsp;&nbsp;&nbsp;.filter(k =&gt; stringify(v[k]) !== undefined)<br>&nbsp;&nbsp;&nbsp;&nbsp;.map(k =&gt; `"${k}":${stringify(v[k])}`);<br>&nbsp;&nbsp;return `{${parts}}`;<br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “It handles circular objects.” Real JSON.stringify throws a TypeError on a cycle.</p>
+<p class="hook"><span class="tag">Remember:</span> Object: drop it. Array: put null, so positions stay right.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="poly-cheat" class="tbl">
+<div class="head">
+<p class="eyebrow">Extra · Polyfill revision</p>
+<h2>One key idea per polyfill</h2>
+</div>
+<table class="tight"><tr><th>Polyfill</th><th>Key idea</th><th>Edge case to mention</th></tr><tr><td class="k">map / filter / reduce</td><td>Array.prototype + regular function, this = array</td><td>reduce with no initial value</td></tr><tr><td class="k">flat</td><td>Recursion with depth - 1</td><td>Default depth is 1</td></tr><tr><td class="k">call / apply / bind</td><td>Attach fn to ctx, call it as a method</td><td>null context; bind takes args twice</td></tr><tr><td class="k">new</td><td>Object.create(Fn.prototype) + apply</td><td>Constructor returns its own object</td></tr><tr><td class="k">Deep clone</td><td>Recursion + WeakMap</td><td>Circular references, Date</td></tr><tr><td class="k">Promise.all / any</td><td>Counter + result at index i</td><td>Empty array</td></tr><tr><td class="k">allSettled</td><td>Make every promise fulfil, then all</td><td>Never rejects</td></tr><tr><td class="k">debounce / throttle</td><td>Timer or flag in a closure</td><td>Keep this and the arguments</td></tr><tr><td class="k">curry</td><td>Compare args.length with fn.length</td><td>Rest / default parameters</td></tr><tr><td class="k">EventEmitter</td><td>Map of name → listeners</td><td>Remove by reference, once</td></tr></table>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="sec-extra" class="sec">
+<p class="num">06</p>
+<h2>Topics the series skipped</h2>
+<p class="list">Error handling · Generators &amp; iterators · fetch &amp; CORS · Browser storage &amp; cookies · Getters, setters &amp; Proxy · Web Workers · Memory leaks · Script loading</p>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="x-errors" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Errors</p>
+<h2>Error handling &amp; custom errors</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>try / catch</b> handles <b>synchronous</b> errors and <b>awaited rejections</b>; <b>finally</b> always runs. For business errors I <b>extend Error</b>, so each has a name, a code and a <b>stack trace</b>, and can be checked with <b>instanceof</b>. Unknown errors are <b>rethrown</b>.</p>
+<ul class="points"><li>Throw <b>Error objects</b>, not strings: strings have no stack trace</li></ul>
+</div>
+<div class="right">
+<p class="code small">class PaymentError extends Error {<br>&nbsp;&nbsp;constructor(msg, code) {<br>&nbsp;&nbsp;&nbsp;&nbsp;super(msg);<br>&nbsp;&nbsp;&nbsp;&nbsp;this.name = "PaymentError";<br>&nbsp;&nbsp;&nbsp;&nbsp;this.code = code;<br>&nbsp;&nbsp;}<br>}<br>try {<br>&nbsp;&nbsp;throw new PaymentError("Declined", 402);<br>} catch (err) {<br>&nbsp;&nbsp;if (!(err instanceof PaymentError)) throw err;<br>&nbsp;&nbsp;console.log(err.code);   <span class="c">// 402</span><br>} finally {<br>&nbsp;&nbsp;console.log("cleanup");  <span class="c">// always</span><br>}</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “try / catch catches everything.” It misses errors thrown later in a setTimeout callback.</p>
+<p class="hook"><span class="tag">Remember:</span> Catch what you know; rethrow what you don’t.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="x-generators" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Syntax</p>
+<h2>Iterators &amp; generators</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">An <b>iterator</b> is an object with <b>next()</b> that returns { value, done }. An <b>iterable</b> has a <b>Symbol.iterator</b> method, which for…of and spread use. A <b>generator</b> (function*) creates iterators easily: <b>yield</b> pauses the function and next() <b>resumes</b> it.</p>
+<ul class="points"><li>Values are produced <b>lazily</b>, so infinite sequences are fine</li><li>Plain objects are <b>not iterable</b>; arrays, strings, Map and Set are</li></ul>
+</div>
+<div class="right">
+<p class="code small">function* ids() {<br>&nbsp;&nbsp;let id = 1;<br>&nbsp;&nbsp;while (true) yield id++;   <span class="c">// lazy</span><br>}<br>const gen = ids();<br>gen.next();   <span class="c">// { value: 1, done: false }</span><br>gen.next();   <span class="c">// { value: 2, done: false }</span><br>const range = {<br>&nbsp;&nbsp;*[Symbol.iterator]() {<br>&nbsp;&nbsp;&nbsp;&nbsp;yield 1; yield 2; yield 3;<br>&nbsp;&nbsp;}<br>};<br>[...range];   <span class="c">// [1, 2, 3]</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “Calling a generator runs its code.” It only returns a generator object; next() starts it.</p>
+<p class="hook"><span class="tag">Remember:</span> A book with a bookmark: yield saves the page.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="x-fetch-cors" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Browser</p>
+<h2>fetch &amp; CORS</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def"><b>fetch</b> doesn’t reject on 4xx or 5xx, only when the request itself fails (<b>network</b>, CORS, abort), so I check <b>res.ok</b>. <b>CORS</b> is enforced by the <b>browser</b>: reading a response from another <b>origin</b> (scheme + host + port) needs the server to send <b>Access-Control-Allow-Origin</b>.</p>
+<ul class="points"><li>Non-simple requests (PUT, JSON body) send a <b>preflight OPTIONS</b> first</li><li>Postman has no CORS errors, because only browsers enforce it</li></ul>
+</div>
+<div class="right">
+<p class="code small">async function getUser(id) {<br>&nbsp;&nbsp;const res = await fetch(`/api/users/${id}`);<br>&nbsp;&nbsp;if (!res.ok)<br>&nbsp;&nbsp;&nbsp;&nbsp;throw new Error(`HTTP ${res.status}`);<br>&nbsp;&nbsp;return res.json();   <span class="c">// also a promise</span><br>}<br><span class="c">// cancel a request</span><br>const ctrl = new AbortController();<br>fetch("/api/search", { signal: ctrl.signal })<br>&nbsp;&nbsp;.catch(err =&gt; console.log(err.name));<br>ctrl.abort();          <span class="c">// "AbortError" </span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “fetch rejects on 404” or “fix CORS in the frontend.” The server has to allow the origin.</p>
+<p class="hook"><span class="tag">Remember:</span> The browser is the guard; the server writes the guest list.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="x-storage" class="tbl">
+<div class="head">
+<p class="eyebrow">Extra · Browser</p>
+<h2>localStorage vs sessionStorage vs cookies</h2>
+</div>
+<table class="tight"><tr><th></th><th>localStorage</th><th>sessionStorage</th><th>Cookies</th></tr><tr><td class="k">Lifetime</td><td>Until cleared</td><td>Until the tab closes</td><td>Until Expires / Max-Age, or session end</td></tr><tr><td class="k">Size (typical)</td><td>About 5 MB</td><td>About 5 MB</td><td>About 4 KB each</td></tr><tr><td class="k">Sent to the server</td><td>No</td><td>No</td><td><b>Yes, with each matching request</b></td></tr><tr><td class="k">Shared between tabs</td><td>Yes, same origin</td><td>No, per tab</td><td>Yes</td></tr><tr><td class="k">Readable by JS</td><td>Yes</td><td>Yes</td><td>Not if <b>HttpOnly</b></td></tr><tr><td class="k">Use for</td><td>Theme, preferences</td><td>Multi-step form</td><td>Session / auth token</td></tr></table>
+<p class="foot"><b>Say:</b> “Web storage is <b>synchronous</b> and stores only <b>strings</b>, so I use JSON.stringify. Any script on the page can read it, so it’s exposed to <b>XSS</b>. For auth I prefer a cookie with <b>HttpOnly</b>, <b>Secure</b> and <b>SameSite</b>, which also reduces <b>CSRF</b> risk.”</p>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="x-getters-proxy" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Objects</p>
+<h2>Getters, defineProperty &amp; Proxy</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A <b>getter / setter</b> runs a function when a property is read or written. <b>Object.defineProperty</b> controls the <b>property descriptor</b>: writable, enumerable, configurable. A <b>Proxy</b> wraps a whole object and <b>intercepts operations</b> with <b>traps</b> such as get and set.</p>
+<ul class="points"><li>Writing a read-only property: <b>TypeError in strict mode</b>, silent otherwise</li><li>Vue 3 uses Proxy for its <b>reactivity</b></li></ul>
+</div>
+<div class="right">
+<p class="code small">const cart = {<br>&nbsp;&nbsp;price: 100, qty: 2,<br>&nbsp;&nbsp;get total() { return this.price * this.qty; },<br>};<br>cart.total;   <span class="c">// 200, no brackets</span><br>Object.defineProperty(cart, "id", { value: 7 });<br><span class="c">// not writable, not enumerable by default</span><br>const safe = new Proxy(cart, {<br>&nbsp;&nbsp;set(obj, key, val) {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (val &lt; 0) throw new RangeError(key);<br>&nbsp;&nbsp;&nbsp;&nbsp;obj[key] = val;<br>&nbsp;&nbsp;&nbsp;&nbsp;return true;<br>&nbsp;&nbsp;}<br>});</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “defineProperty works like normal assignment.” Its flags default to false.</p>
+<p class="hook"><span class="tag">Remember:</span> Getter = one smart property. Proxy = a guard for the whole object.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="x-workers" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Browser</p>
+<h2>Web Workers</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">A <b>Web Worker</b> runs JavaScript on a <b>separate background thread</b>, so CPU-heavy work doesn’t block the <b>main thread</b> and the UI. The threads talk through <b>postMessage</b>, and data is <b>copied</b> (structured clone). Workers have <b>no DOM access</b>.</p>
+<ul class="points"><li>Each worker has its own <b>call stack and event loop</b></li><li>Node has the same idea: <b>worker_threads</b></li></ul>
+</div>
+<div class="right">
+<p class="code small"><span class="c">// main.js</span><br>const w = new Worker("worker.js");<br>w.postMessage(50_000_000);<br>w.onmessage = e =&gt; console.log(e.data);<br><br><span class="c">// worker.js</span><br>onmessage = e =&gt; {<br>&nbsp;&nbsp;let sum = 0;<br>&nbsp;&nbsp;for (let i = 0; i &lt; e.data; i++) sum += i;<br>&nbsp;&nbsp;postMessage(sum);<br>};</p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “async / await moves heavy work off the main thread.” A heavy loop still blocks it.</p>
+<p class="hook"><span class="tag">Remember:</span> A second chef in another kitchen; you pass notes.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="x-memory-leaks" class="topic">
+<div class="head">
+<p class="eyebrow">Extra · Performance</p>
+<h2>Garbage collection &amp; memory leaks</h2>
+</div>
+<div class="grid">
+<div class="left">
+<p class="label">Say this in the interview</p>
+<p class="def">The garbage collector uses <b>mark-and-sweep</b>: it marks everything <b>reachable from the roots</b> and frees the rest. A <b>memory leak</b> is memory we no longer need but still <b>reference</b>: forgotten timers, listeners, growing caches, detached DOM nodes, accidental globals.</p>
+<ul class="points"><li>React: return a <b>cleanup function</b> from useEffect</li><li>Find leaks with <b>heap snapshots</b> in DevTools → Memory</li></ul>
+</div>
+<div class="right">
+<p class="code small">function startClock(el) {<br>&nbsp;&nbsp;const id = setInterval(() =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;el.textContent = Date.now();<br>&nbsp;&nbsp;}, 1000);<br>&nbsp;&nbsp;return () =&gt; clearInterval(id);<br>}<br>const stopClock = startClock(box);<br><span class="c">// leak: box is removed, timer still runs,</span><br><span class="c">// so el can never be collected</span><br>stopClock();   <span class="c">// fix: always clean up</span></p>
+</div>
+</div>
+<div class="strip">
+<p class="dont"><span class="tag">Don’t say:</span> “JS has garbage collection, so it can’t leak.” Anything still referenced stays in memory.</p>
+<p class="hook"><span class="tag">Remember:</span> The cleaner never throws away what you are still holding.</p>
+</div>
+
+</section>
+</div></div><div class="frame"><div class="inner"><section id="x-scripts" class="tbl">
+<div class="head">
+<p class="eyebrow">Extra · Browser</p>
+<h2>Script loading: async vs defer</h2>
+</div>
+<table class="tight"><tr><th>Tag</th><th>Download</th><th>Runs when</th><th>Order kept?</th><th>Use for</th></tr><tr><td class="k">&lt;script src&gt;</td><td><b>Blocks</b> HTML parsing</td><td>Immediately</td><td>Yes</td><td>Rare: tiny critical code</td></tr><tr><td class="k">&lt;script async&gt;</td><td>In parallel</td><td>As soon as it’s ready; pauses parsing</td><td><b>No</b></td><td>Analytics, ads</td></tr><tr><td class="k">&lt;script defer&gt;</td><td>In parallel</td><td>After parsing, before DOMContentLoaded</td><td>Yes</td><td>App code</td></tr><tr><td class="k">type="module"</td><td>In parallel</td><td>Deferred by default</td><td>Yes</td><td>ES modules</td></tr></table>
+<p class="foot"><b>Say:</b> “A normal script is <b>parser-blocking</b>. defer keeps <b>order</b> and waits for the HTML; async runs whenever it arrives, so I use it only for <b>independent</b> scripts.” <b>DOMContentLoaded</b> = HTML parsed; <b>load</b> = images and styles are done too.</p>
+</section>
+</div></div><div class="frame"><div class="inner"><section id="closing" class="sec">
+<p class="num">Remember</p>
+<h2>Define → Mechanism → Example → Use case</h2>
+<p class="list">Put the highlighted term in the first sentence of every answer. Then explain what the engine does, show 3 lines of code, and finish with where you used it. All the best!</p>
+</section>
+</div></div><script>function fit(){document.querySelectorAll('.frame').forEach(f=>{f.firstChild.style.transform='scale('+f.clientWidth/1920+')'})}addEventListener('resize',fit);fit();</script></body></html>
