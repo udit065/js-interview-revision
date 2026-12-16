@@ -2,7 +2,9 @@
 
 A 77-slide revision deck: definitions in interview language, a short example for each topic, and common mistakes to avoid.
 
-Open `index.html` in a browser to read it.
+**Read it online:** https://udit065.github.io/js-interview-revision/
+
+It works on phones, tablets and desktops. Use the Topics button to jump to a section.
 
 ## Polyfills
 

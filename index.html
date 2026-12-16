@@ -1,5 +1,7 @@
-<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>JavaScript interview revision</title>
-<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"><style>:root {
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JavaScript interview revision</title><meta name="description" content="JavaScript interview definitions, examples and hand-written polyfills."><meta name="theme-color" content="#14213D">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>:root {
   --ink: #14213D;
   --ink2: #1C2B4A;
   --paper: #FBFBF8;
@@ -133,11 +135,84 @@ table.tight th { padding: 10px 18px; }
 .tbl .head { display: flex; flex-direction: column; gap: 12px; }
 .tbl .foot { font-size: 26px; color: var(--ink); background: var(--paper2); padding: 22px 28px; border-radius: 14px; }
 
-html,body{margin:0;background:#2a2f3a}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#2a2f3a}
 .frame{position:relative;width:min(100%,1600px);margin:0 auto 16px;aspect-ratio:16/9;overflow:hidden}
-.inner{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+.inner{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;transform:scale(var(--k,1))}
 .inner>section{width:1920px;height:1080px;box-sizing:border-box;position:relative}
-</style></head><body><div class="frame"><div class="inner"><section id="cover" class="cover">
+
+.code{font-variant-ligatures:none}
+#topics{position:fixed;right:16px;bottom:16px;z-index:9;font:600 16px/1.3 'Inter',Arial,sans-serif}
+#topics summary{list-style:none;cursor:pointer;background:#F0C93A;color:#14213D;padding:14px 20px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.35);width:max-content;margin-left:auto}
+#topics summary::-webkit-details-marker{display:none}
+#topics summary:focus-visible,#topics a:focus-visible{outline:3px solid #9DBEFF;outline-offset:2px}
+#topics div{position:absolute;right:0;bottom:60px;width:min(340px,calc(100vw - 32px));max-height:min(70vh,600px);overflow-y:auto;overscroll-behavior:contain;background:#FBFBF8;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.45);padding:8px 0}
+#topics a{display:block;padding:11px 20px;color:#14213D;text-decoration:none;font-weight:400}
+#topics a:hover{background:#F1EFE8}
+#topics a.g{font-weight:700;background:#14213D;color:#F0C93A;margin-top:8px}
+
+/* phones and tablets: normal page flow instead of a scaled slide */
+@media (max-width:1100px){
+  .frame{width:100%;aspect-ratio:auto;overflow:visible;margin:0 0 10px}
+  .inner{position:static;width:auto;height:auto;transform:none}
+  .inner>section{width:auto;height:auto;min-height:0;padding:36px clamp(18px,5vw,56px);font-size:17px;gap:20px}
+  .inner p,.inner li{font-size:17px !important;line-height:1.55;max-width:none}
+  .inner h2{font-size:clamp(26px,6vw,40px);line-height:1.15;overflow-wrap:break-word}
+  .inner h1,.inner h2,.inner h3,.inner p,.inner li{overflow-wrap:anywhere}
+  .inner h3{font-size:20px}
+  .inner .eyebrow,.inner .label{font-size:13px !important}
+  .inner .def{font-size:18px !important}
+  .inner .points{padding-left:22px}
+
+  .topic .grid,.strip,.cards{flex-direction:column;gap:20px}
+  .topic .grid{flex:none}
+  .topic .left{gap:14px}
+  .topic .right{width:100%}
+  .topic .left,.topic .right,.card,.statement>div>*{min-width:0}
+  .strip{gap:12px}
+  .dont,.hook{padding:14px 16px;border-left-width:5px}
+  .card{padding:20px}
+  .card .n{font-size:34px !important}
+
+  .inner .code,.inner .code.small,.inner .code.tiny{font-size:14px !important;line-height:1.6;padding:18px 16px;border-radius:12px;white-space:nowrap;overflow-x:auto;box-sizing:border-box;max-width:100%;-webkit-overflow-scrolling:touch}
+
+  .cover{justify-content:flex-start}
+  .cover .badge{width:72px;height:72px;font-size:34px !important;box-sizing:border-box;padding:8px 10px}
+  .cover h1{font-size:clamp(34px,9vw,60px)}
+  .cover .sub{margin-top:16px}
+  .sec .num{font-size:60px !important}
+  .sec h2{font-size:clamp(32px,8vw,52px)}
+
+  .statement>div{flex-direction:column;align-items:stretch !important;gap:20px !important}
+  .statement .code{width:100% !important}
+  #output-order>div:last-child{grid-template-columns:minmax(0,1fr) !important}
+  .rules{grid-template-columns:1fr;gap:0}
+
+  .inner table{font-size:16px !important}
+  .inner th,.inner td{padding:12px 10px !important;font-size:16px;overflow-wrap:anywhere}
+  .inner th{width:auto}
+  .inner td.k{white-space:normal}
+}
+@media (min-width:700px) and (max-width:1100px){
+  .strip{flex-direction:row}
+  .cards{flex-wrap:wrap;flex-direction:row}
+  .card{flex:1 1 40%}
+  .rules{grid-template-columns:1fr 1fr;gap:0 32px}
+}
+/* narrow screens: each row of a wide table becomes a card */
+@media (max-width:699px){
+  .stack,.stack tbody,.stack tr,.stack td{display:block}
+  .stack tr:first-child{display:none}
+  .stack tr{background:#F1EFE8;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .inner .stack td{border:0;padding:5px 0 !important;display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px}
+  .inner .stack td::before{content:attr(data-label);font-weight:600;color:#5B6577;font-size:14px}
+  .inner .stack td.k{display:block;font-size:18px}
+  .inner .stack td.k::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){.inner *{animation:none !important}}
+@media print{#topics{display:none}}
+</style></head><body>
+<div class="frame"><div class="inner"><section id="cover" class="cover">
 <div class="badge">JS</div>
 <div>
 <h1>JavaScript interview revision: speak it technically</h1>
@@ -146,7 +221,8 @@ html,body{margin:0;background:#2a2f3a}
 <p class="meta">How to read: highlighted words = the technical terms to say out loud · red box = what NOT to say · yellow box = the video’s memory hook</p>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="formula">
+</div></div>
+<div class="frame"><div class="inner"><section id="formula">
 <div class="head" style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px">
 <p class="eyebrow">How to answer</p>
 <h2>Every answer in 4 steps</h2>
@@ -160,7 +236,8 @@ html,body{margin:0;background:#2a2f3a}
 <p style="margin-top:40px;font-size:26px;color:#14213D;background:#F1EFE8;padding:24px 32px;border-radius:14px"><span style="font-weight:700">Model: “What is a closure?” →</span> “A closure is a function bundled with its <b>lexical environment</b>. When the outer function returns, its execution context is popped, but the inner function keeps a <b>reference</b> to the outer variables. Example: makeCounter returns tick, and count keeps increasing. I’ve used it for <b>data privacy</b>, <b>memoization</b> and <b>debounce</b>.”</p>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="words" class="swap">
+</div></div>
+<div class="frame"><div class="inner"><section id="words" class="swap">
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
 <p class="eyebrow">Upgrade your words</p>
 <h2>Casual sentence → interview sentence</h2>
@@ -176,12 +253,14 @@ html,body{margin:0;background:#2a2f3a}
 <tr><td class="bad">“await stops everything”</td><td class="good">“await <b>suspends only that async function</b>; the main thread isn’t blocked.”</td></tr>
 </table>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="sec-core" class="sec">
+</div></div>
+<div class="frame"><div class="inner"><section id="sec-core" class="sec">
 <p class="num">01</p>
 <h2>Core engine</h2>
 <p class="list">Execution context · Call stack · Hoisting · undefined vs not defined · Global object · Scope chain · var / let / const · TDZ · Block scope &amp; shadowing</p>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="exec-context" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="exec-context" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 01 · Foundation</p>
 <h2>Execution context</h2>
@@ -202,7 +281,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="call-stack" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="call-stack" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 02 · Foundation</p>
 <h2>Global execution context &amp; call stack</h2>
@@ -223,7 +303,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="hoisting" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="hoisting" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 03 · Foundation</p>
 <h2>Hoisting</h2>
@@ -244,7 +325,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="undef-notdef" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="undef-notdef" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 06 · Foundation</p>
 <h2>undefined vs not defined vs null</h2>
@@ -265,7 +347,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="global-window" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="global-window" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 05 · Foundation</p>
 <h2>Global object, window &amp; global this</h2>
@@ -286,7 +369,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="scope-chain" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="scope-chain" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 07 · Scope</p>
 <h2>Lexical environment &amp; scope chain</h2>
@@ -307,25 +391,27 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="var-let-const">
+</div></div>
+<div class="frame"><div class="inner"><section id="var-let-const">
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
 <p class="eyebrow">Ep 08–09 · Scope</p>
 <h2>var vs let vs const</h2>
 </div>
-<table>
+<table class="stack">
 <tr><th style="width:24%"></th><th>var</th><th>let</th><th>const</th></tr>
-<tr><td class="k">Scope</td><td><b>Function-scoped</b></td><td><b>Block-scoped</b></td><td><b>Block-scoped</b></td></tr>
-<tr><td class="k">Hoisted?</td><td>Yes, initialized to undefined</td><td>Yes, uninitialized (TDZ)</td><td>Yes, uninitialized (TDZ)</td></tr>
-<tr><td class="k">Use before the line</td><td>undefined</td><td>ReferenceError</td><td>ReferenceError</td></tr>
-<tr><td class="k">Redeclare, same scope</td><td>Allowed</td><td>SyntaxError</td><td>SyntaxError</td></tr>
-<tr><td class="k">Reassign</td><td>Allowed</td><td>Allowed</td><td>TypeError</td></tr>
-<tr><td class="k">Must initialize</td><td>No</td><td>No</td><td>Yes (else SyntaxError)</td></tr>
-<tr><td class="k">Top level → on window</td><td>Yes</td><td>No (script scope)</td><td>No (script scope)</td></tr>
-<tr><td class="k">When to use</td><td>Avoid</td><td>Value will change</td><td>Default choice</td></tr>
+<tr><td data-label="" class="k"><span>Scope</span></td><td data-label="var"><span><b>Function-scoped</b></span></td><td data-label="let"><span><b>Block-scoped</b></span></td><td data-label="const"><span><b>Block-scoped</b></span></td></tr>
+<tr><td data-label="" class="k"><span>Hoisted?</span></td><td data-label="var"><span>Yes, initialized to undefined</span></td><td data-label="let"><span>Yes, uninitialized (TDZ)</span></td><td data-label="const"><span>Yes, uninitialized (TDZ)</span></td></tr>
+<tr><td data-label="" class="k"><span>Use before the line</span></td><td data-label="var"><span>undefined</span></td><td data-label="let"><span>ReferenceError</span></td><td data-label="const"><span>ReferenceError</span></td></tr>
+<tr><td data-label="" class="k"><span>Redeclare, same scope</span></td><td data-label="var"><span>Allowed</span></td><td data-label="let"><span>SyntaxError</span></td><td data-label="const"><span>SyntaxError</span></td></tr>
+<tr><td data-label="" class="k"><span>Reassign</span></td><td data-label="var"><span>Allowed</span></td><td data-label="let"><span>Allowed</span></td><td data-label="const"><span>TypeError</span></td></tr>
+<tr><td data-label="" class="k"><span>Must initialize</span></td><td data-label="var"><span>No</span></td><td data-label="let"><span>No</span></td><td data-label="const"><span>Yes (else SyntaxError)</span></td></tr>
+<tr><td data-label="" class="k"><span>Top level → on window</span></td><td data-label="var"><span>Yes</span></td><td data-label="let"><span>No (script scope)</span></td><td data-label="const"><span>No (script scope)</span></td></tr>
+<tr><td data-label="" class="k"><span>When to use</span></td><td data-label="var"><span>Avoid</span></td><td data-label="let"><span>Value will change</span></td><td data-label="const"><span>Default choice</span></td></tr>
 </table>
 <p style="margin-top:24px;font-size:26px;color:#14213D"><span style="font-weight:700">Say:</span> “var is function-scoped and hoisted as undefined; let and const are block-scoped and hoisted into the <b>temporal dead zone</b>. const prevents <b>reassignment</b>, not <b>mutation</b>.”</p>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="var-correction" class="statement">
+</div></div>
+<div class="frame"><div class="inner"><section id="var-correction" class="statement">
 <p class="eyebrow" style="color:#14213D">The correction</p>
 <h2>var is not “global scope”. var is function scope.</h2>
 <div style="display:flex;gap:56px;align-items:flex-start">
@@ -334,7 +420,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="tdz" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="tdz" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 08 · Scope</p>
 <h2>Temporal dead zone &amp; the 3 errors</h2>
@@ -355,7 +442,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="block-shadow" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="block-shadow" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 09 · Scope</p>
 <h2>Block scope &amp; shadowing</h2>
@@ -376,12 +464,14 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="sec-functions" class="sec">
+</div></div>
+<div class="frame"><div class="inner"><section id="sec-functions" class="sec">
 <p class="num">02</p>
 <h2>Functions</h2>
 <p class="list">Statement vs expression · Closures · setTimeout in loops · Higher-order functions · this · call / apply / bind · Prototypes · new &amp; class · Currying · Memoization · Debounce &amp; throttle</p>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="fn-types" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="fn-types" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 12 · Functions</p>
 <h2>First-class functions &amp; callbacks</h2>
@@ -402,7 +492,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="closures" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="closures" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 10 · Functions</p>
 <h2>Closures</h2>
@@ -423,7 +514,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="closure-loop" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="closure-loop" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 11 · Functions</p>
 <h2>Closures + setTimeout in a loop</h2>
@@ -444,7 +536,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="hof" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="hof" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 15 · Functions</p>
 <h2>Higher-order functions: map, filter, reduce</h2>
@@ -465,7 +558,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="this-rules" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="this-rules" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 20 · Functions</p>
 <h2>The this keyword</h2>
@@ -486,7 +580,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="call-apply-bind" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="call-apply-bind" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 21 · Functions</p>
 <h2>call, apply, bind</h2>
@@ -507,7 +602,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="prototype" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="prototype" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 22 · Objects</p>
 <h2>Prototype &amp; prototype chain</h2>
@@ -528,7 +624,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="new-class" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="new-class" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 23 · Objects</p>
 <h2>new, constructor functions &amp; class</h2>
@@ -549,7 +646,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="currying" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="currying" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 31 · Patterns</p>
 <h2>Currying</h2>
@@ -570,7 +668,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="memoize" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="memoize" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 32 · Patterns</p>
 <h2>Memoization</h2>
@@ -591,7 +690,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="debounce-throttle" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="debounce-throttle" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 30 · Patterns</p>
 <h2>Debounce vs throttle</h2>
@@ -612,12 +712,14 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="sec-async" class="sec">
+</div></div>
+<div class="frame"><div class="inner"><section id="sec-async" class="sec">
 <p class="num">03</p>
 <h2>Async</h2>
 <p class="list">Event loop · JS engine &amp; V8 · Callback hell &amp; promises · Chaining &amp; errors · async / await · Promise APIs · Promise.all polyfill</p>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="event-loop" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="event-loop" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 13 · Async</p>
 <h2>Event loop</h2>
@@ -638,7 +740,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="v8" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="v8" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 14 · Async</p>
 <h2>JS runtime &amp; the V8 engine</h2>
@@ -659,7 +762,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="promises" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="promises" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 16 · Async</p>
 <h2>Callback hell → Promises</h2>
@@ -680,7 +784,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="promise-chain" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="promise-chain" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 17 · Async</p>
 <h2>Creating &amp; chaining promises</h2>
@@ -701,7 +806,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="async-await" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="async-await" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 18 · Async</p>
 <h2>async / await</h2>
@@ -722,24 +828,26 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="promise-apis">
+</div></div>
+<div class="frame"><div class="inner"><section id="promise-apis">
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
 <p class="eyebrow">Ep 19 · Async</p>
 <h2>Promise APIs</h2>
 </div>
-<table>
+<table class="stack">
 <tr><th style="width:21%">Method</th><th>Resolves with</th><th>Rejects when</th><th style="width:24%">Use case</th></tr>
-<tr><td class="k">Promise.all</td><td>All fulfil → array of values, <b>input order</b></td><td>First rejection (<b>fail fast</b>)</td><td>Need every result</td></tr>
-<tr><td class="k">Promise.allSettled</td><td>All settle → [{status, value / reason}]</td><td>Never</td><td>Show what succeeded</td></tr>
-<tr><td class="k">Promise.race</td><td>First to <b>settle</b>, if it fulfilled</td><td>First to settle, if it rejected</td><td>Timeouts</td></tr>
-<tr><td class="k">Promise.any</td><td>First to <b>fulfil</b></td><td>All reject → <b>AggregateError</b></td><td>Fastest of mirrors</td></tr>
+<tr><td data-label="Method" class="k"><span>Promise.all</span></td><td data-label="Resolves with"><span>All fulfil → array of values, <b>input order</b></span></td><td data-label="Rejects when"><span>First rejection (<b>fail fast</b>)</span></td><td data-label="Use case"><span>Need every result</span></td></tr>
+<tr><td data-label="Method" class="k"><span>Promise.allSettled</span></td><td data-label="Resolves with"><span>All settle → [{status, value / reason}]</span></td><td data-label="Rejects when"><span>Never</span></td><td data-label="Use case"><span>Show what succeeded</span></td></tr>
+<tr><td data-label="Method" class="k"><span>Promise.race</span></td><td data-label="Resolves with"><span>First to <b>settle</b>, if it fulfilled</span></td><td data-label="Rejects when"><span>First to settle, if it rejected</span></td><td data-label="Use case"><span>Timeouts</span></td></tr>
+<tr><td data-label="Method" class="k"><span>Promise.any</span></td><td data-label="Resolves with"><span>First to <b>fulfil</b></span></td><td data-label="Rejects when"><span>All reject → <b>AggregateError</b></span></td><td data-label="Use case"><span>Fastest of mirrors</span></td></tr>
 </table>
 <div class="strip" style="margin-top:36px">
 <p class="dont"><span class="tag">Don’t say:</span> “race and any are the same.” race takes the first <i>settled</i> (success or error); any takes the first <i>success</i>.</p>
 <p class="hook"><span class="tag">Video hook:</span> trip with friends. all = go only if everyone says yes; allSettled = hear everyone; race = first reply; any = first yes.</p>
 </div>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="promise-all-impl" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="promise-all-impl" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 34 · Polyfill</p>
 <h2>Write Promise.all yourself</h2>
@@ -760,12 +868,14 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="sec-data" class="sec">
+</div></div>
+<div class="frame"><div class="inner"><section id="sec-data" class="sec">
 <p class="num">04</p>
 <h2>Data, syntax &amp; the browser</h2>
 <p class="list">== vs === · Copying objects · Destructuring, spread, rest · ?. and ?? · Map, Set, WeakMap · Event bubbling &amp; delegation · Polyfills · IIFE, modules, strict mode</p>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="equality" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="equality" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 24 · Data</p>
 <h2>== vs ===, coercion, truthy / falsy</h2>
@@ -786,7 +896,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="copy" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="copy" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 25 · Data</p>
 <h2>Primitive vs reference, shallow vs deep copy</h2>
@@ -807,7 +918,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="destructure" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="destructure" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 26 · Syntax</p>
 <h2>Destructuring, spread &amp; rest</h2>
@@ -828,7 +940,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="optional-nullish" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="optional-nullish" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 27 · Syntax</p>
 <h2>Optional chaining ?. &amp; nullish coalescing ??</h2>
@@ -849,7 +962,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="map-set" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="map-set" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 28 · Data</p>
 <h2>Map, Set, WeakMap</h2>
@@ -870,7 +984,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="events-dom" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="events-dom" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 29 · Browser</p>
 <h2>Event propagation &amp; delegation</h2>
@@ -891,7 +1006,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="polyfills" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="polyfills" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 33 · Polyfill</p>
 <h2>Polyfills: map, filter, reduce</h2>
@@ -912,7 +1028,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="modules-strict" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="modules-strict" class="topic">
 <div class="head">
 <p class="eyebrow">Ep 35 · Modules</p>
 <h2>IIFE, ES modules vs CommonJS, strict mode</h2>
@@ -933,33 +1050,38 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="traps-rules">
+</div></div>
+<div class="frame"><div class="inner"><section id="traps-rules">
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
 <p class="eyebrow">JS Traps · Ep 1–5</p>
 <h2>14 trap rules to quote</h2>
 </div>
 <div class="rules"><p><span style="font-weight:700;color:#14213D">Use ===.</span> == turns objects → primitive → number</p><p><span style="font-weight:700;color:#14213D">Sort numbers with a comparator.</span> arr.sort((a, b) => a - b); default sort compares strings</p><p><span style="font-weight:700;color:#14213D">Never map(parseInt).</span> ["1","2","3"].map(parseInt) → [1, NaN, NaN]; use map(Number)</p><p><span style="font-weight:700;color:#14213D">Money in integers.</span> 0.1 + 0.2 !== 0.3; use paise or BigInt</p><p><span style="font-weight:700;color:#14213D">Async callback in a loop → let.</span> var gives 3 3 3, let gives 0 1 2</p><p><span style="font-weight:700;color:#14213D">let x = y = 10 leaks y.</span> y becomes an implicit global</p><p><span style="font-weight:700;color:#14213D">No line break after return.</span> ASI inserts ; → returns undefined</p><p><span style="font-weight:700;color:#14213D">Methods that use this: not arrows.</span> write show() { }, not show: () =&gt; { }</p><p><span style="font-weight:700;color:#14213D">Passing obj.method loses this.</span> use obj.method.bind(obj) or () =&gt; obj.method()</p><p><span style="font-weight:700;color:#14213D">bind works once.</span> the first bind wins</p><p><span style="font-weight:700;color:#14213D">Promise executor is sync.</span> resolve() doesn’t return or stop the function</p><p><span style="font-weight:700;color:#14213D">No await inside forEach.</span> use for…of with await</p><p><span style="font-weight:700;color:#14213D">Objects as keys → Map.</span> object keys become strings; integer keys sort first</p><p><span style="font-weight:700;color:#14213D">freeze and spread are shallow.</span> structuredClone for a deep copy</p></div>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="output-order">
+</div></div>
+<div class="frame"><div class="inner"><section id="output-order">
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
 <p class="eyebrow">Ep 36 + Traps · Output questions</p>
 <h2>Predict, then say the reason in one line</h2>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div class="card" style="gap:12px"><h3>Loop + var</h3><p class="code small">for (var i = 0; i &lt; 3; i++)<br>&nbsp;&nbsp;setTimeout(() =&gt; console.log(i));</p><p style="font-size:24px;color:#14213D"><b>3 3 3</b>: one function-scoped i, read after the loop ends.</p></div><div class="card" style="gap:12px"><h3>Event loop order</h3><p class="code small">console.log(1);<br>setTimeout(() =&gt; console.log(2));<br>Promise.resolve().then(() =&gt; console.log(3));<br>console.log(4);</p><p style="font-size:24px;color:#14213D"><b>1 4 3 2</b>: sync → microtask → macrotask.</p></div><div class="card" style="gap:12px"><h3>this in arrow vs method</h3><p class="code small">const o = { n: "a",<br>&nbsp;&nbsp;arrow: () =&gt; this.n,<br>&nbsp;&nbsp;reg() { return this.n; } };<br>o.arrow(); o.reg();</p><p style="font-size:24px;color:#14213D"><b>undefined, "a"</b>: arrow uses lexical this.</p></div><div class="card" style="gap:12px"><h3>async before await</h3><p class="code small">async function f() {<br>&nbsp;&nbsp;console.log("a1"); await null;<br>&nbsp;&nbsp;console.log("a2"); }<br>f(); console.log("s");</p><p style="font-size:24px;color:#14213D"><b>a1 s a2</b>: code before the first await is sync.</p></div></div>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="rapid-fire">
+</div></div>
+<div class="frame"><div class="inner"><section id="rapid-fire">
 <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px">
 <p class="eyebrow">60-second rapid fire</p>
 <h2>One line each, out loud</h2>
 </div>
 <table class="tight" style="font-size:24px"><tr><th style="width:28%">Term</th><th>Say this</th></tr><tr><td class="k">Execution context</td><td>Environment where code runs: memory component + thread of execution</td></tr><tr><td class="k">Hoisting</td><td>Declarations allocated in the memory phase before execution</td></tr><tr><td class="k">TDZ</td><td>Time between hoisting and initialization of let / const</td></tr><tr><td class="k">Scope chain</td><td>Chain of lexical environments used for variable lookup</td></tr><tr><td class="k">Closure</td><td>A function bundled with its lexical environment</td></tr><tr><td class="k">this</td><td>Decided by the call site; arrow functions use lexical this</td></tr><tr><td class="k">Prototype chain</td><td>Property lookup through [[Prototype]] links up to null</td></tr><tr><td class="k">Event loop</td><td>Moves callbacks to the empty call stack, microtasks first</td></tr><tr><td class="k">Promise</td><td>Object for the eventual completion or failure of async work</td></tr><tr><td class="k">Shallow vs deep copy</td><td>Top level only vs every nested level</td></tr><tr><td class="k">Debounce vs throttle</td><td>Run after silence vs at most once per interval</td></tr></table>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="sec-poly" class="sec">
+</div></div>
+<div class="frame"><div class="inner"><section id="sec-poly" class="sec">
 <p class="num">05</p>
 <h2>Polyfills to write by hand</h2>
 <p class="list">Arrays: filter, reduce, find, some, every, flat · Functions: call, apply, once, curry, compose · Objects: new, instanceof, create, assign, deep clone, deep equal · Promises: allSettled, race, any, a basic Promise · Utilities: EventEmitter, retry, concurrency limit, setInterval, stringify</p>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-filter-reduce" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-filter-reduce" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>filter &amp; reduce</h2>
@@ -980,7 +1102,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-find-some-every" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-find-some-every" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>find, some, every, forEach</h2>
@@ -1001,7 +1124,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-flat" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-flat" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Array.prototype.flat</h2>
@@ -1022,7 +1146,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-call-apply" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-call-apply" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>call &amp; apply</h2>
@@ -1043,7 +1168,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-new-instanceof" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-new-instanceof" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>new &amp; instanceof</h2>
@@ -1064,7 +1190,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-create-assign" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-create-assign" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Object.create &amp; Object.assign</h2>
@@ -1085,7 +1212,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-deep-clone" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-deep-clone" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Deep clone</h2>
@@ -1106,7 +1234,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-deep-equal" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-deep-equal" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Deep equal</h2>
@@ -1127,7 +1256,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-settled-race" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-settled-race" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Promise.allSettled &amp; race</h2>
@@ -1148,7 +1278,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-any" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-any" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Promise.any</h2>
@@ -1169,7 +1300,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-promise-state" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-promise-state" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Basic Promise, part 1: state</h2>
@@ -1190,7 +1322,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-promise-then" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-promise-then" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Basic Promise, part 2: then</h2>
@@ -1211,7 +1344,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-once-compose" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-once-compose" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>once, compose &amp; pipe</h2>
@@ -1232,7 +1366,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-curry" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-curry" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Generic curry(fn)</h2>
@@ -1253,7 +1388,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-emitter" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-emitter" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>EventEmitter</h2>
@@ -1274,7 +1410,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-retry" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-retry" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Retry with exponential backoff</h2>
@@ -1295,7 +1432,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-limit" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-limit" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>Run promises with a concurrency limit</h2>
@@ -1316,7 +1454,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-interval" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-interval" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>setInterval using setTimeout</h2>
@@ -1337,7 +1476,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-stringify" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-stringify" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill</p>
 <h2>JSON.stringify (basic)</h2>
@@ -1358,20 +1498,23 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="poly-cheat" class="tbl">
+</div></div>
+<div class="frame"><div class="inner"><section id="poly-cheat" class="tbl">
 <div class="head">
 <p class="eyebrow">Extra · Polyfill revision</p>
 <h2>One key idea per polyfill</h2>
 </div>
-<table class="tight"><tr><th>Polyfill</th><th>Key idea</th><th>Edge case to mention</th></tr><tr><td class="k">map / filter / reduce</td><td>Array.prototype + regular function, this = array</td><td>reduce with no initial value</td></tr><tr><td class="k">flat</td><td>Recursion with depth - 1</td><td>Default depth is 1</td></tr><tr><td class="k">call / apply / bind</td><td>Attach fn to ctx, call it as a method</td><td>null context; bind takes args twice</td></tr><tr><td class="k">new</td><td>Object.create(Fn.prototype) + apply</td><td>Constructor returns its own object</td></tr><tr><td class="k">Deep clone</td><td>Recursion + WeakMap</td><td>Circular references, Date</td></tr><tr><td class="k">Promise.all / any</td><td>Counter + result at index i</td><td>Empty array</td></tr><tr><td class="k">allSettled</td><td>Make every promise fulfil, then all</td><td>Never rejects</td></tr><tr><td class="k">debounce / throttle</td><td>Timer or flag in a closure</td><td>Keep this and the arguments</td></tr><tr><td class="k">curry</td><td>Compare args.length with fn.length</td><td>Rest / default parameters</td></tr><tr><td class="k">EventEmitter</td><td>Map of name → listeners</td><td>Remove by reference, once</td></tr></table>
+<table class="stack tight"><tr><th>Polyfill</th><th>Key idea</th><th>Edge case to mention</th></tr><tr><td data-label="Polyfill" class="k"><span>map / filter / reduce</span></td><td data-label="Key idea"><span>Array.prototype + regular function, this = array</span></td><td data-label="Edge case to mention"><span>reduce with no initial value</span></td></tr><tr><td data-label="Polyfill" class="k"><span>flat</span></td><td data-label="Key idea"><span>Recursion with depth - 1</span></td><td data-label="Edge case to mention"><span>Default depth is 1</span></td></tr><tr><td data-label="Polyfill" class="k"><span>call / apply / bind</span></td><td data-label="Key idea"><span>Attach fn to ctx, call it as a method</span></td><td data-label="Edge case to mention"><span>null context; bind takes args twice</span></td></tr><tr><td data-label="Polyfill" class="k"><span>new</span></td><td data-label="Key idea"><span>Object.create(Fn.prototype) + apply</span></td><td data-label="Edge case to mention"><span>Constructor returns its own object</span></td></tr><tr><td data-label="Polyfill" class="k"><span>Deep clone</span></td><td data-label="Key idea"><span>Recursion + WeakMap</span></td><td data-label="Edge case to mention"><span>Circular references, Date</span></td></tr><tr><td data-label="Polyfill" class="k"><span>Promise.all / any</span></td><td data-label="Key idea"><span>Counter + result at index i</span></td><td data-label="Edge case to mention"><span>Empty array</span></td></tr><tr><td data-label="Polyfill" class="k"><span>allSettled</span></td><td data-label="Key idea"><span>Make every promise fulfil, then all</span></td><td data-label="Edge case to mention"><span>Never rejects</span></td></tr><tr><td data-label="Polyfill" class="k"><span>debounce / throttle</span></td><td data-label="Key idea"><span>Timer or flag in a closure</span></td><td data-label="Edge case to mention"><span>Keep this and the arguments</span></td></tr><tr><td data-label="Polyfill" class="k"><span>curry</span></td><td data-label="Key idea"><span>Compare args.length with fn.length</span></td><td data-label="Edge case to mention"><span>Rest / default parameters</span></td></tr><tr><td data-label="Polyfill" class="k"><span>EventEmitter</span></td><td data-label="Key idea"><span>Map of name → listeners</span></td><td data-label="Edge case to mention"><span>Remove by reference, once</span></td></tr></table>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="sec-extra" class="sec">
+</div></div>
+<div class="frame"><div class="inner"><section id="sec-extra" class="sec">
 <p class="num">06</p>
 <h2>Topics the series skipped</h2>
 <p class="list">Error handling · Generators &amp; iterators · fetch &amp; CORS · Browser storage &amp; cookies · Getters, setters &amp; Proxy · Web Workers · Memory leaks · Script loading</p>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="x-errors" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="x-errors" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Errors</p>
 <h2>Error handling &amp; custom errors</h2>
@@ -1392,7 +1535,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="x-generators" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="x-generators" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Syntax</p>
 <h2>Iterators &amp; generators</h2>
@@ -1413,7 +1557,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="x-fetch-cors" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="x-fetch-cors" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Browser</p>
 <h2>fetch &amp; CORS</h2>
@@ -1434,15 +1579,17 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="x-storage" class="tbl">
+</div></div>
+<div class="frame"><div class="inner"><section id="x-storage" class="tbl">
 <div class="head">
 <p class="eyebrow">Extra · Browser</p>
 <h2>localStorage vs sessionStorage vs cookies</h2>
 </div>
-<table class="tight"><tr><th></th><th>localStorage</th><th>sessionStorage</th><th>Cookies</th></tr><tr><td class="k">Lifetime</td><td>Until cleared</td><td>Until the tab closes</td><td>Until Expires / Max-Age, or session end</td></tr><tr><td class="k">Size (typical)</td><td>About 5 MB</td><td>About 5 MB</td><td>About 4 KB each</td></tr><tr><td class="k">Sent to the server</td><td>No</td><td>No</td><td><b>Yes, with each matching request</b></td></tr><tr><td class="k">Shared between tabs</td><td>Yes, same origin</td><td>No, per tab</td><td>Yes</td></tr><tr><td class="k">Readable by JS</td><td>Yes</td><td>Yes</td><td>Not if <b>HttpOnly</b></td></tr><tr><td class="k">Use for</td><td>Theme, preferences</td><td>Multi-step form</td><td>Session / auth token</td></tr></table>
+<table class="stack tight"><tr><th></th><th>localStorage</th><th>sessionStorage</th><th>Cookies</th></tr><tr><td data-label="" class="k"><span>Lifetime</span></td><td data-label="localStorage"><span>Until cleared</span></td><td data-label="sessionStorage"><span>Until the tab closes</span></td><td data-label="Cookies"><span>Until Expires / Max-Age, or session end</span></td></tr><tr><td data-label="" class="k"><span>Size (typical)</span></td><td data-label="localStorage"><span>About 5 MB</span></td><td data-label="sessionStorage"><span>About 5 MB</span></td><td data-label="Cookies"><span>About 4 KB each</span></td></tr><tr><td data-label="" class="k"><span>Sent to the server</span></td><td data-label="localStorage"><span>No</span></td><td data-label="sessionStorage"><span>No</span></td><td data-label="Cookies"><span><b>Yes, with each matching request</b></span></td></tr><tr><td data-label="" class="k"><span>Shared between tabs</span></td><td data-label="localStorage"><span>Yes, same origin</span></td><td data-label="sessionStorage"><span>No, per tab</span></td><td data-label="Cookies"><span>Yes</span></td></tr><tr><td data-label="" class="k"><span>Readable by JS</span></td><td data-label="localStorage"><span>Yes</span></td><td data-label="sessionStorage"><span>Yes</span></td><td data-label="Cookies"><span>Not if <b>HttpOnly</b></span></td></tr><tr><td data-label="" class="k"><span>Use for</span></td><td data-label="localStorage"><span>Theme, preferences</span></td><td data-label="sessionStorage"><span>Multi-step form</span></td><td data-label="Cookies"><span>Session / auth token</span></td></tr></table>
 <p class="foot"><b>Say:</b> “Web storage is <b>synchronous</b> and stores only <b>strings</b>, so I use JSON.stringify. Any script on the page can read it, so it’s exposed to <b>XSS</b>. For auth I prefer a cookie with <b>HttpOnly</b>, <b>Secure</b> and <b>SameSite</b>, which also reduces <b>CSRF</b> risk.”</p>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="x-getters-proxy" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="x-getters-proxy" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Objects</p>
 <h2>Getters, defineProperty &amp; Proxy</h2>
@@ -1463,7 +1610,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="x-workers" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="x-workers" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Browser</p>
 <h2>Web Workers</h2>
@@ -1484,7 +1632,8 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="x-memory-leaks" class="topic">
+</div></div>
+<div class="frame"><div class="inner"><section id="x-memory-leaks" class="topic">
 <div class="head">
 <p class="eyebrow">Extra · Performance</p>
 <h2>Garbage collection &amp; memory leaks</h2>
@@ -1505,17 +1654,28 @@ html,body{margin:0;background:#2a2f3a}
 </div>
 
 </section>
-</div></div><div class="frame"><div class="inner"><section id="x-scripts" class="tbl">
+</div></div>
+<div class="frame"><div class="inner"><section id="x-scripts" class="tbl">
 <div class="head">
 <p class="eyebrow">Extra · Browser</p>
 <h2>Script loading: async vs defer</h2>
 </div>
-<table class="tight"><tr><th>Tag</th><th>Download</th><th>Runs when</th><th>Order kept?</th><th>Use for</th></tr><tr><td class="k">&lt;script src&gt;</td><td><b>Blocks</b> HTML parsing</td><td>Immediately</td><td>Yes</td><td>Rare: tiny critical code</td></tr><tr><td class="k">&lt;script async&gt;</td><td>In parallel</td><td>As soon as it’s ready; pauses parsing</td><td><b>No</b></td><td>Analytics, ads</td></tr><tr><td class="k">&lt;script defer&gt;</td><td>In parallel</td><td>After parsing, before DOMContentLoaded</td><td>Yes</td><td>App code</td></tr><tr><td class="k">type="module"</td><td>In parallel</td><td>Deferred by default</td><td>Yes</td><td>ES modules</td></tr></table>
+<table class="stack tight"><tr><th>Tag</th><th>Download</th><th>Runs when</th><th>Order kept?</th><th>Use for</th></tr><tr><td data-label="Tag" class="k"><span>&lt;script src&gt;</span></td><td data-label="Download"><span><b>Blocks</b> HTML parsing</span></td><td data-label="Runs when"><span>Immediately</span></td><td data-label="Order kept?"><span>Yes</span></td><td data-label="Use for"><span>Rare: tiny critical code</span></td></tr><tr><td data-label="Tag" class="k"><span>&lt;script async&gt;</span></td><td data-label="Download"><span>In parallel</span></td><td data-label="Runs when"><span>As soon as it’s ready; pauses parsing</span></td><td data-label="Order kept?"><span><b>No</b></span></td><td data-label="Use for"><span>Analytics, ads</span></td></tr><tr><td data-label="Tag" class="k"><span>&lt;script defer&gt;</span></td><td data-label="Download"><span>In parallel</span></td><td data-label="Runs when"><span>After parsing, before DOMContentLoaded</span></td><td data-label="Order kept?"><span>Yes</span></td><td data-label="Use for"><span>App code</span></td></tr><tr><td data-label="Tag" class="k"><span>type="module"</span></td><td data-label="Download"><span>In parallel</span></td><td data-label="Runs when"><span>Deferred by default</span></td><td data-label="Order kept?"><span>Yes</span></td><td data-label="Use for"><span>ES modules</span></td></tr></table>
 <p class="foot"><b>Say:</b> “A normal script is <b>parser-blocking</b>. defer keeps <b>order</b> and waits for the HTML; async runs whenever it arrives, so I use it only for <b>independent</b> scripts.” <b>DOMContentLoaded</b> = HTML parsed; <b>load</b> = images and styles are done too.</p>
 </section>
-</div></div><div class="frame"><div class="inner"><section id="closing" class="sec">
+</div></div>
+<div class="frame"><div class="inner"><section id="closing" class="sec">
 <p class="num">Remember</p>
 <h2>Define → Mechanism → Example → Use case</h2>
 <p class="list">Put the highlighted term in the first sentence of every answer. Then explain what the engine does, show 3 lines of code, and finish with where you used it. All the best!</p>
 </section>
-</div></div><script>function fit(){document.querySelectorAll('.frame').forEach(f=>{f.firstChild.style.transform='scale('+f.clientWidth/1920+')'})}addEventListener('resize',fit);fit();</script></body></html>
+</div></div>
+<details id="topics"><summary>Topics</summary><div><a href="#cover">Start</a><a href="#formula">Every answer in 4 steps</a><a href="#words">Casual sentence → interview sentence</a><a href="#sec-core" class=g>Core engine</a><a href="#exec-context">Execution context</a><a href="#call-stack">Global execution context &amp; call stack</a><a href="#hoisting">Hoisting</a><a href="#undef-notdef">undefined vs not defined vs null</a><a href="#global-window">Global object, window &amp; global this</a><a href="#scope-chain">Lexical environment &amp; scope chain</a><a href="#var-let-const">var vs let vs const</a><a href="#var-correction">var is not “global scope”. var is function scope.</a><a href="#tdz">Temporal dead zone &amp; the 3 errors</a><a href="#block-shadow">Block scope &amp; shadowing</a><a href="#sec-functions" class=g>Functions</a><a href="#fn-types">First-class functions &amp; callbacks</a><a href="#closures">Closures</a><a href="#closure-loop">Closures + setTimeout in a loop</a><a href="#hof">Higher-order functions: map, filter, reduce</a><a href="#this-rules">The this keyword</a><a href="#call-apply-bind">call, apply, bind</a><a href="#prototype">Prototype &amp; prototype chain</a><a href="#new-class">new, constructor functions &amp; class</a><a href="#currying">Currying</a><a href="#memoize">Memoization</a><a href="#debounce-throttle">Debounce vs throttle</a><a href="#sec-async" class=g>Async</a><a href="#event-loop">Event loop</a><a href="#v8">JS runtime &amp; the V8 engine</a><a href="#promises">Callback hell → Promises</a><a href="#promise-chain">Creating &amp; chaining promises</a><a href="#async-await">async / await</a><a href="#promise-apis">Promise APIs</a><a href="#promise-all-impl">Write Promise.all yourself</a><a href="#sec-data" class=g>Data, syntax &amp; the browser</a><a href="#equality">== vs ===, coercion, truthy / falsy</a><a href="#copy">Primitive vs reference, shallow vs deep copy</a><a href="#destructure">Destructuring, spread &amp; rest</a><a href="#optional-nullish">Optional chaining ?. &amp; nullish coalescing ??</a><a href="#map-set">Map, Set, WeakMap</a><a href="#events-dom">Event propagation &amp; delegation</a><a href="#polyfills">Polyfills: map, filter, reduce</a><a href="#modules-strict">IIFE, ES modules vs CommonJS, strict mode</a><a href="#traps-rules">14 trap rules to quote</a><a href="#output-order">Predict, then say the reason in one line</a><a href="#rapid-fire">One line each, out loud</a><a href="#sec-poly" class=g>Polyfills to write by hand</a><a href="#poly-filter-reduce">filter &amp; reduce</a><a href="#poly-find-some-every">find, some, every, forEach</a><a href="#poly-flat">Array.prototype.flat</a><a href="#poly-call-apply">call &amp; apply</a><a href="#poly-new-instanceof">new &amp; instanceof</a><a href="#poly-create-assign">Object.create &amp; Object.assign</a><a href="#poly-deep-clone">Deep clone</a><a href="#poly-deep-equal">Deep equal</a><a href="#poly-settled-race">Promise.allSettled &amp; race</a><a href="#poly-any">Promise.any</a><a href="#poly-promise-state">Basic Promise, part 1: state</a><a href="#poly-promise-then">Basic Promise, part 2: then</a><a href="#poly-once-compose">once, compose &amp; pipe</a><a href="#poly-curry">Generic curry(fn)</a><a href="#poly-emitter">EventEmitter</a><a href="#poly-retry">Retry with exponential backoff</a><a href="#poly-limit">Run promises with a concurrency limit</a><a href="#poly-interval">setInterval using setTimeout</a><a href="#poly-stringify">JSON.stringify (basic)</a><a href="#poly-cheat">One key idea per polyfill</a><a href="#sec-extra" class=g>Topics the series skipped</a><a href="#x-errors">Error handling &amp; custom errors</a><a href="#x-generators">Iterators &amp; generators</a><a href="#x-fetch-cors">fetch &amp; CORS</a><a href="#x-storage">localStorage vs sessionStorage vs cookies</a><a href="#x-getters-proxy">Getters, defineProperty &amp; Proxy</a><a href="#x-workers">Web Workers</a><a href="#x-memory-leaks">Garbage collection &amp; memory leaks</a><a href="#x-scripts">Script loading: async vs defer</a><a href="#closing">Define → Mechanism → Example → Use case</a></div></details>
+<script>
+const fit = () => document.querySelectorAll('.frame').forEach(f => f.style.setProperty('--k', f.clientWidth / 1920));
+addEventListener('resize', fit); fit();
+const menu = document.getElementById('topics');
+menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; });
+</script></body></html>
